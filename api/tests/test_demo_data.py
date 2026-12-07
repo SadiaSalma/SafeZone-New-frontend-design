@@ -36,12 +36,14 @@ def db():
 
 
 def test_add_makes_flagged_demo_data(db):
-    counts = add(reports=12)
+    counts = add(reports=12, waiting=2)
     assert counts["reports"] >= 10 and counts["waiting"] == 2 and counts["accounts"] == 4
     assert db.reports.count_documents({"is_demo": True}) == counts["reports"] + 2
     assert db.reports.count_documents({"is_demo": {"$ne": True}}) == 0
-    assert all(a["text_en"].startswith("[DEMO]") for a in db.alerts.find())
-    assert all(r["description"] == "Demo report - not a real theft." for r in db.reports.find())
+    # every item is flagged as demo, and the stories read like real reports (not one fixed sentence)
+    assert all(a.get("is_demo") for a in db.alerts.find())
+    assert all(r["description"] and r["stolen_items"] and r["landmark"].startswith("Near ") for r in db.reports.find())
+    assert len({r["description"] for r in db.reports.find()}) > 3
     assert db.crime_stats.count_documents({"source": {"$ne": DEMO_SOURCE}}) == 0
     # The waiting reports have their automatic checks done, ready for the verifier
     assert all(r.get("risk") for r in db.reports.find({"status": "PENDING_REVIEW"}))
@@ -57,14 +59,14 @@ def test_add_makes_flagged_demo_data(db):
 
 
 def test_add_twice_does_not_double(db):
-    first = add(reports=12)
-    add(reports=12)
+    first = add(reports=12, waiting=2)
+    add(reports=12, waiting=2)
     assert db.reports.count_documents({}) == first["reports"] + 2
     assert db.users.count_documents({"is_demo": True}) == 4
 
 
 def test_remove_takes_only_demo_data(db):
-    add(reports=12)
+    add(reports=12, waiting=2)
     real = db.users.insert_one({"name_en": "Real Person", "phone": "+8801711000001",
                                 "password_hash": hash_password("pass-1234"), "role": "victim", "status": "active",
                                 "failed_logins": 0, "locked_until": None, "created_at": datetime.now(timezone.utc)}).inserted_id
@@ -80,13 +82,13 @@ def test_remove_takes_only_demo_data(db):
 
 
 def test_practice_reports_are_labelled_and_survive_a_second_add(db):
-    add(reports=12)
+    add(reports=12, waiting=2)
     victim = db.users.find_one({"phone": "+8801799000222"})
     practice = dict(db.reports.find_one({"demo_seed": True}))
     practice.pop("_id")
     practice.update({"user_id": victim["_id"], "is_demo": False, "demo_seed": False, "gd_hash": "practice-1"})
     pid = db.reports.insert_one(practice).inserted_id
-    add(reports=12)
+    add(reports=12, waiting=2)
     assert db.reports.find_one({"_id": pid})["is_demo"] is True  # labelled, and not deleted by the second add
     remove()
     assert db.reports.find_one({"_id": pid}) is None  # the full remove takes it too
