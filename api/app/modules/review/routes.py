@@ -1,12 +1,15 @@
 """
 routes.py (review) - Task 18: addresses for verifiers and admins only.
 
-  GET  /api/v1/review/queue                     reports waiting for review (oldest first) + those waiting for the victim
+  GET  /api/v1/review/queue                     reports waiting for review (oldest first) + those waiting for the victim,
+                                                the decisions of the last 7 days and today's numbers (the verifier dashboard)
+  GET  /api/v1/review/stats                     only the numbers (the header's "Review" badge asks for this)
   POST /api/v1/review/{id}/claim                hold the report for 15 minutes (only one verifier wins)
   POST /api/v1/review/{id}/release              let go of my hold
   GET  /api/v1/review/{id}                      the full review screen data
   GET  /api/v1/review/{id}/photos/{photo_id}    one photo of the report
-  POST /api/v1/review/{id}/approve | /reject | /ask-info   the decision (Task 19)
+  POST /api/v1/review/{id}/approve | /ask-info  the verifier's decision (Task 19)
+  POST /api/v1/review/{id}/reject               admins only: a verifier can only approve or ask for more information
   GET  /api/v1/review/{id}/alert-preview        the alert text from the template (Task 20)
   POST /api/v1/review/{id}/alert-check          is an edited alert text safe to send? (Task 20)
 """
@@ -21,11 +24,17 @@ from app.modules.review.schemas import AlertCheckIn, ApproveIn, AskInfoIn, Rejec
 
 router = APIRouter(prefix="/api/v1/review", tags=["Review (verifiers)"])
 staff = require_roles("verifier", "admin")
+admins = require_roles("admin")  # rejecting (= removing a fake report) is an admin job
 
 
 @router.get("/queue", summary="The review queue")
 def review_queue(user: dict = Depends(staff)):
     return service.queue(user)
+
+
+@router.get("/stats", summary="The dashboard numbers only")
+def review_stats(user: dict = Depends(staff)):
+    return service.stats(user)
 
 
 @router.post("/{report_id}/claim", summary="Claim a report for 15 minutes")
@@ -60,8 +69,8 @@ def approve_report(report_id: str, data: ApproveIn, user: dict = Depends(staff))
     return decisions.approve(user, report_id, data.note, text_en=data.text_en, text_bn=data.text_bn)
 
 
-@router.post("/{report_id}/reject", summary="Reject the report (reason required)")
-def reject_report(report_id: str, data: RejectIn, user: dict = Depends(staff)):
+@router.post("/{report_id}/reject", summary="Reject the report (reason required, admins only)")
+def reject_report(report_id: str, data: RejectIn, user: dict = Depends(admins)):
     return decisions.reject(user, report_id, data.reason_code, data.reason)
 
 

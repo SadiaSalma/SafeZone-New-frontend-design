@@ -97,7 +97,8 @@ def test_staff_only(db):
 
 
 def test_network_summary_and_phones_in_view(db):
-    staff = staff_browser(db)
+    assert staff_browser(db).get("/api/v1/admin/simulator/network").status_code == 403  # verifiers only review
+    staff = staff_browser(db, "admin")
     summary = staff.get("/api/v1/admin/simulator/network").json()
     assert summary["phones"] == 400 and len(summary["towers"]) == db.cell_towers.count_documents({})
     assert sum(t["phones"] for t in summary["towers"]) == 400

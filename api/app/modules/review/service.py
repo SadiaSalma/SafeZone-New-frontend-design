@@ -75,7 +75,48 @@ def queue(user: dict, now: datetime | None = None) -> dict:
 
     waiting = db.reports.find({"status": REVIEWABLE}).sort("submitted_at", 1).limit(100)  # oldest first
     asked = db.reports.find({"status": "NEEDS_INFO"}).sort("submitted_at", 1).limit(100)
-    return {"waiting": [card(r) for r in waiting], "needs_info": [card(r) for r in asked]}
+    return {"waiting": [card(r) for r in waiting], "needs_info": [card(r) for r in asked],
+            "decided": _decided(user, card, now), "stats": stats(user, now)}
+
+
+def _today_start(now: datetime) -> datetime:
+    """Midnight in Dhaka today (as UTC), so "today" means the verifier's day, not London's."""
+    return now.astimezone(DHAKA).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+
+
+def _decided(user: dict, card, now: datetime) -> list[dict]:
+    """The last 30 approve/reject decisions of the past 7 days, newest first (the "Decided" tab)."""
+    db = get_db()
+    rows = []
+    for d in db.decisions.find({"decision": {"$in": ["approve", "reject"]},
+                                "created_at": {"$gte": now - timedelta(days=7)}}).sort("created_at", -1).limit(30):
+        report = db.reports.find_one({"_id": d["report_id"]})
+        if not report:
+            continue
+        who = db.users.find_one({"_id": d["verifier_id"]}, {"name_en": 1})
+        rows.append(card(report) | {
+            "decision": d["decision"], "decided_at": d["created_at"],
+            "reason": d.get("reason", "").split(": ", 1)[-1] if d["decision"] == "reject" else "",
+            "by_me": d["verifier_id"] == user["_id"], "by_name": who["name_en"] if who else "?"})
+    return rows
+
+
+def stats(user: dict, now: datetime | None = None) -> dict:
+    """The numbers at the top of the verifier dashboard."""
+    now = now or datetime.now(timezone.utc)
+    db = get_db()
+    today = {"created_at": {"$gte": _today_start(now)}}
+    oldest = db.reports.find_one({"status": REVIEWABLE}, {"submitted_at": 1}, sort=[("submitted_at", 1)])
+    return {
+        "waiting": db.reports.count_documents({"status": REVIEWABLE}),
+        "needs_info": db.reports.count_documents({"status": "NEEDS_INFO"}),
+        "approved_today": db.decisions.count_documents({**today, "decision": "approve"}),
+        "rejected_today": db.decisions.count_documents({**today, "decision": "reject"}),
+        "mine_today": db.decisions.count_documents({**today, "decision": {"$in": ["approve", "reject"]},
+                                                    "verifier_id": user["_id"]}),
+        "oldest_wait_minutes": int((now - oldest["submitted_at"].replace(tzinfo=timezone.utc)).total_seconds() // 60)
+        if oldest else None,
+    }
 
 
 # ---------------------------------------------------------------- claiming

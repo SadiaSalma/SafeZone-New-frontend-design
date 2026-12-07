@@ -55,8 +55,8 @@ def test_only_admins_may_open_the_admin_pages(db):
         assert TestClient(app).get(path).status_code == 401
         assert victim.get(path).status_code == 403
         assert verifier.get(path).status_code == 403
-    # The overview numbers are for all staff
-    assert verifier.get("/api/v1/admin/stats").status_code == 200
+    # The overview numbers are for admins too (a verifier only reviews reports)
+    assert verifier.get("/api/v1/admin/stats").status_code == 403
     assert victim.get("/api/v1/admin/stats").status_code == 403
 
 

@@ -1,5 +1,5 @@
 """
-routes.py (simulator) - Tasks 21 + 24: the simulated phone network, for staff.
+routes.py (simulator) - Tasks 21 + 24: the simulated phone network, for admins (verifiers only review reports).
 
   GET    /api/v1/admin/simulator/network                  all towers (+ phones per tower) and phone counts
   GET    /api/v1/admin/simulator/phones?south=&west=&north=&east=[&alert_id=]
@@ -18,7 +18,6 @@ from app.deps import require_roles
 from app.modules.simulator import network, test_mode
 
 router = APIRouter(prefix="/api/v1/admin/simulator", tags=["Simulator (staff)"])
-staff = require_roles("verifier", "admin")
 admin = require_roles("admin")
 
 
@@ -29,14 +28,14 @@ class TestPhoneIn(BaseModel):
 
 
 @router.get("/network", summary="Towers and phone counts")
-def simulator_network(user: dict = Depends(staff)):
+def simulator_network(user: dict = Depends(admin)):
     return network.network_summary()
 
 
 @router.get("/phones", summary="Virtual phones inside the map view")
 def simulator_phones(south: float = Query(ge=20.5, le=26.7), west: float = Query(ge=88.0, le=92.7),
                      north: float = Query(ge=20.5, le=26.7), east: float = Query(ge=88.0, le=92.7),
-                     alert_id: str | None = None, user: dict = Depends(staff)):
+                     alert_id: str | None = None, user: dict = Depends(admin)):
     answer = network.phones_in_box(south, west, north, east)
     if alert_id:  # Task 24: mark the phones that received this alert (shown red on the map)
         got = test_mode.received_ids(alert_id, [ObjectId(p["id"]) for p in answer["phones"]])
@@ -46,12 +45,12 @@ def simulator_phones(south: float = Query(ge=20.5, le=26.7), west: float = Query
 
 
 @router.get("/alerts/{alert_id}", summary="One alert on the simulator")
-def simulator_alert(alert_id: str, user: dict = Depends(staff)):
+def simulator_alert(alert_id: str, user: dict = Depends(admin)):
     return test_mode.alert_view(alert_id)
 
 
 @router.get("/phones/{phone_id}/inbox", summary="One phone's messages")
-def phone_inbox(phone_id: str, user: dict = Depends(staff)):
+def phone_inbox(phone_id: str, user: dict = Depends(admin)):
     return test_mode.phone_inbox(phone_id)
 
 
