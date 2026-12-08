@@ -3,10 +3,11 @@ decisions.py (review) - Task 19: the verifier decides (FR-15, design doc 5.4, De
 
 Three possible decisions, each needing the verifier to HOLD the report (Task 18 claim):
 
-  approve   -> the checks run once more; ANY failed check blocks approval.
-               Status VERIFIED, the public pin is moved 100-200 m in a random direction (R8),
-               and (Task 20) the alert is created in the SAME transaction from the template or the
-               verifier's edited text, which must pass the privacy filter. The alert job sends it (Task 22).
+  approve   -> ("Verify" on the website) the checks run once more; ANY failed check blocks approval.
+               Status VERIFIED, the public pin is moved 100-200 m in a random direction (R8), and the
+               alert text (template or the edited text, privacy-checked - Task 20) is SAVED with the report.
+               The alert is NOT sent here (8 Dec 2026): the verifier only verifies; an ADMIN approves it with
+               "Send alert" (admin/reports.py send_alert), which sends the alert, the full-screen alarm and the SMS.
   reject    -> a reason is required. Status REJECTED. The GD is freed (gd_active = false),
                so a real victim is never locked out by a mistake.
   ask_info  -> a question for the victim. Status NEEDS_INFO for up to 7 days; the victim
@@ -25,11 +26,11 @@ from pymongo import ReturnDocument
 from app.audit import write_audit
 from app.db import client, get_db
 from app.errors import AppError
-from app.modules.alerts.service import final_texts, new_alert
+from app.modules.alerts.service import final_texts
+from app.modules.areas.service import correct_area
 from app.modules.reports.checks import refresh_checks
 from app.modules.reports.schemas import THEFT_LABELS
 from app.modules.review.service import REVIEWABLE, _oid
-from app.jobs import wake_alert_worker
 from app.modules.push.service import notify_user
 from app.notify import send_notice
 
@@ -100,6 +101,7 @@ def approve(user: dict, report_id: str, note: str = "", now: datetime | None = N
     if failed:
         raise AppError(409, "check_failed", f"A check failed, so this report can't be approved: {failed[0]['message']}")
 
+    report = correct_area(report)  # the area named in the details wins over the pin (made before 8 Dec 2026, or edited)
     texts = final_texts(report, text_en, text_bn)  # Task 20: template or edited text, privacy-checked
     lng, lat = report["location"]["coordinates"]
     public_lng, public_lat = move_point(lng, lat)
@@ -113,14 +115,12 @@ def approve(user: dict, report_id: str, note: str = "", now: datetime | None = N
         if not updated:
             _why_not(user, oid, now)
         _record(oid, user, "approve", "", note, session)
-        # NFR-1: the alert is born inside the transaction that made the report VERIFIED,
-        # and the unique index on alerts.report_id makes a second alert impossible.
-        db.alerts.insert_one(new_alert(updated, texts, now), session=session)
+        # No alert yet, for verifiers AND admins (8 Dec 2026): an admin approves it with "Send alert"
+        # (admin/reports.py send_alert). The unique index on alerts.report_id still makes a second alert impossible.
 
-    wake_alert_worker()  # Task 22: send the alert right away
     _tell_victim(updated, "Your SafeZone report was verified",
-                 f"Your {THEFT_LABELS[updated['theft_type']][0].lower()} report was verified. People nearby will be warned.")
-    return {"status": "VERIFIED"}
+                 f"Your {THEFT_LABELS[updated['theft_type']][0].lower()} report was verified.")
+    return {"status": "VERIFIED", "alert": "not_sent"}
 
 
 # ---------------------------------------------------------------- reject
@@ -169,6 +169,8 @@ ACTION_WORDS = {
     "report.create": "Report sent", "report.photo_add": "Photo added", "report.photo_remove": "Photo removed",
     "report.claim": "Opened by a verifier", "report.approve": "Approved", "report.reject": "Rejected",
     "report.ask_info": "More information asked", "report.answer": "Victim answered", "report.withdraw": "Withdrawn",
+    "report.add": "Added by an admin", "report.edit": "Changed by an admin", "report.remove": "Removed as fake by an admin",
+    "report.send_alert": "Alert sent by an admin",
 }
 
 

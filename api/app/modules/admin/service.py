@@ -81,7 +81,7 @@ def public_staff(u: dict) -> dict:
 
 
 def list_staff() -> list[dict]:
-    return [public_staff(u) for u in get_db().users.find({"role": {"$in": ["verifier", "admin"]}}).sort("name_en", 1)]
+    return [public_staff(u) for u in get_db().users.find({"role": {"$in": ["verifier", "admin"]}, "status": {"$ne": "deleted"}}).sort("name_en", 1)]
 
 
 def add_staff(admin: dict, name_en: str, phone: str, password: str, role: str) -> dict:

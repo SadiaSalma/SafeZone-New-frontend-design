@@ -129,12 +129,21 @@ def test_a_failed_check_blocks_approval(db):
     assert db.reports.find_one({"_id": ObjectId(report_id)})["status"] == "PENDING_REVIEW"
 
 
-def test_reject_needs_a_reason_and_frees_the_gd(db):
+def test_only_admins_reject(db):
+    """A verifier can only review, approve and ask for more information."""
     victim, verifier = account(db), account(db, "verifier")
-    report_id = new_report(victim, "6060")
-    no_words = decide(verifier, report_id, "reject", {"reason_code": "other"})
-    assert no_words.status_code == 422 and "reason" in no_words.json()["error"]["fields"]
+    report_id = new_report(victim, "6161")
     answer = decide(verifier, report_id, "reject", {"reason_code": "gd_not_found"})
+    assert answer.status_code == 403
+    assert db.reports.find_one({"_id": ObjectId(report_id)})["status"] == "PENDING_REVIEW"
+
+
+def test_reject_needs_a_reason_and_frees_the_gd(db):
+    victim, admin = account(db), account(db, "admin")
+    report_id = new_report(victim, "6060")
+    no_words = decide(admin, report_id, "reject", {"reason_code": "other"})
+    assert no_words.status_code == 422 and "reason" in no_words.json()["error"]["fields"]
+    answer = decide(admin, report_id, "reject", {"reason_code": "gd_not_found"})
     assert answer.status_code == 200 and answer.json()["status"] == "REJECTED"
     mine = victim.get(f"/api/v1/me/reports/{report_id}").json()
     assert mine["status"] == "REJECTED" and "could not confirm the GD" in mine["reject_reason"]

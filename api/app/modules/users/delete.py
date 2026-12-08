@@ -92,6 +92,8 @@ def confirm_delete(user: dict, code: str, now: datetime | None = None) -> dict:
             }, session=session)
             db.sessions.delete_many({"user_id": uid}, session=session)
             db.push_subscriptions.delete_many({"user_id": uid}, session=session)
+            db.sms_follows.delete_many({"user_id": uid}, session=session)
+            db.user_messages.delete_many({"user_id": uid}, session=session)
             write_audit("user.delete", "users", entity_id=uid, actor_id=uid, actor_role="victim",
                         after={"changed": ["name_en", "phone", "password_hash", "nid_hash", "status"],
                                "reports": len(reports), "photos": len(photos)}, session=session)

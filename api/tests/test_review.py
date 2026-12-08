@@ -185,3 +185,38 @@ def test_renewing_my_hold_is_not_a_new_history_line(db):
     for _ in range(3):
         vera.post(f"/api/v1/review/{report_id}/claim", headers=SAFE)
     assert db.audit_logs.count_documents({"action": "report.claim", "entity_id": ObjectId(report_id)}) == 1
+
+
+def test_dashboard_numbers_and_decided_list(db):
+    """The queue answer also carries today's numbers and the recent approve/reject decisions."""
+    victim, _ = account(db)
+    first = new_report(victim, "8101", hours_ago=5)
+    second = new_report(victim, "8102", hours_ago=3)
+    verifier, me = account(db, "verifier", "Rafiq")
+    other_browser, other = account(db, "verifier", "Mina")
+    db.decisions.delete_many({})
+    now = datetime.now(timezone.utc)
+    db.reports.update_one({"_id": ObjectId(first)}, {"$set": {"status": "ALERTED"}})
+    db.decisions.insert_many([
+        {"report_id": ObjectId(first), "verifier_id": me["_id"], "decision": "approve", "reason": "", "created_at": now},
+        {"report_id": ObjectId(first), "verifier_id": other["_id"], "decision": "ask_info", "reason": "?", "created_at": now},
+        {"report_id": ObjectId(second), "verifier_id": other["_id"], "decision": "reject",
+         "reason": "duplicate: Same theft as another report", "created_at": now - timedelta(days=9)},  # too old
+    ])
+
+    answer = verifier.get("/api/v1/review/queue").json()
+    stats = answer["stats"]
+    assert stats["waiting"] == 1 and stats["needs_info"] == 0
+    assert stats["approved_today"] == 1 and stats["rejected_today"] == 0 and stats["mine_today"] == 1
+    assert stats["oldest_wait_minutes"] is not None and stats["oldest_wait_minutes"] >= 0
+    # only approve/reject of the last 7 days, with who decided
+    assert [d["id"] for d in answer["decided"]] == [first]
+    assert answer["decided"][0]["decision"] == "approve" and answer["decided"][0]["by_me"] is True
+    # the other verifier sees the same decision as not theirs
+    theirs = other_browser.get("/api/v1/review/queue").json()
+    assert theirs["decided"][0]["by_me"] is False and theirs["decided"][0]["by_name"] == "Rafiq"
+    assert theirs["stats"]["mine_today"] == 0
+    # the header badge asks only for the numbers
+    assert verifier.get("/api/v1/review/stats").json() == stats
+    victim_only = account(db)[0]
+    assert victim_only.get("/api/v1/review/stats").status_code == 403

@@ -4,13 +4,16 @@ demo.py - Task 32: demo data for presentations, CLEARLY FLAGGED and removable wi
     python -m scripts.demo_data add      (or VS Code: Run Task -> "SafeZone: add demo data")
     python -m scripts.demo_data remove   (or VS Code: Run Task -> "SafeZone: remove demo data")
 
-What "add" creates (everything gets is_demo: true, or the source "Demo data - not real figures"):
+What "add" creates (everything gets is_demo: true, or the source "Sample figures - not official statistics"):
   - 4 demo accounts: 2 victims, 1 verifier, 1 admin (passwords below - for a local demo ONLY)
-  - about 30 approved theft reports spread over Dhaka in the last 30 days, each with a sent alert,
-    so the map, the alerts page and the area dashboards have something to show
-  - 2 reports waiting in the review queue, so the verifier can show a review live
-  - monthly crime figures for every thana for the last 6 whole months (for the danger map)
-Every report text says "Demo report - not a real theft". Nothing is sent to real phones or browsers.
+  - 8 approved theft reports spread over Dhaka in the last 30 days, each with a sent alert,
+    so the map, the alerts page and the area dashboards are not empty (only a few, so they don't crowd the site)
+  - NO reports waiting in the review queue: the verifier's queue shows only reports people really send
+    (log in as the demo victim, send a report, and it appears on the verifier dashboard)
+  - (no crime figures any more: the danger map uses counts from the newspaper dataset, see crime/news_figures.py)
+The reports read like real ones (a short story, what was stolen, a well-known landmark, a believable time of
+day in Dhaka) so a demo looks natural. The website shows no tag on them, but every one is still flagged
+is_demo: true in the database, so "remove" can take them all out in one step. Nothing is sent to real phones or browsers.
 
 Reports the demo accounts sent by hand (practice) are flagged as demo too, so they are labelled.
 Running "add" again replaces only the GENERATED demo items (demo_seed: true), never the practice ones.
@@ -20,24 +23,23 @@ import hashlib
 import random
 from datetime import datetime, timedelta, timezone
 
-from pymongo import UpdateOne
-
 from app.db import get_db
 from app.modules.alerts.text import template
 from app.modules.areas.service import find_area_ids
 from app.modules.reports.checks import refresh_checks
+from app.modules.reports.schemas import DHAKA
 from app.modules.review.decisions import move_point
 from app.security import hash_password
 
-DEMO_SOURCE = "Demo data - not real figures"
-DEMO_TEXT = "Demo report - not a real theft."
+DEMO_SOURCE = "Sample figures - not official statistics"
+DEMO_TEXT = "Sample report - not a real theft."
 
 # For a LOCAL demo only. Never use these on a real server.
 DEMO_ACCOUNTS = [
-    {"name_en": "Nila Rahman", "phone": "+8801799000222", "password": "demo-pass-123", "role": "victim"},
-    {"name_en": "Karim Hossain", "phone": "+8801799000555", "password": "demo-pass-123", "role": "victim"},
-    {"name_en": "Rafiq Hasan", "phone": "+8801799000333", "password": "verify-pass-123", "role": "verifier"},
-    {"name_en": "Tania Akter", "phone": "+8801799000444", "password": "admin-pass-123", "role": "admin"},
+    {"name_en": "Nila Rahman", "name_bn": "নীলা রহমান", "phone": "+8801799000222", "password": "demo-pass-123", "role": "victim"},
+    {"name_en": "Karim Hossain", "name_bn": "করিম হোসেন", "phone": "+8801799000555", "password": "demo-pass-123", "role": "victim"},
+    {"name_en": "Rafiq Hasan", "name_bn": "রফিক হাসান", "phone": "+8801799000333", "password": "verify-pass-123", "role": "verifier"},
+    {"name_en": "Tania Akter", "name_bn": "তানিয়া আক্তার", "phone": "+8801799000444", "password": "admin-pass-123", "role": "admin"},
 ]
 
 # Busy, well-known places (longitude, latitude) - demo thefts happen near them
@@ -49,6 +51,54 @@ HOTSPOTS = [
     (90.4227, 23.7612, "Rampura"), (90.3587, 23.7662, "Mohammadpur"), (90.4253, 23.7487, "Khilgaon"),
     (90.4125, 23.7103, "Sadarghat"),
 ]
+# Well-known spots near each hotspot, used as the "nearby landmark" of a demo report
+LANDMARKS = {
+    "Farmgate": ["Farmgate footbridge", "Ananda Cinema Hall bus stop"], "Mirpur 10": ["Mirpur 10 roundabout", "Shah Ali market gate"],
+    "Gulshan 1": ["Gulshan 1 circle", "DCC market, Gulshan 1"], "Dhanmondi 27": ["Dhanmondi 27 bus stop", "Rapa Plaza"],
+    "Motijheel": ["Shapla Chattar", "Motijheel bank area"], "Uttara": ["House Building bus stand", "Uttara Sector 7 park"],
+    "Mohakhali": ["Mohakhali bus terminal", "Mohakhali flyover ramp"], "Badda": ["Badda Link Road", "Merul Badda bus stop"],
+    "Jatrabari": ["Jatrabari flyover", "Jatrabari fish market"], "Shahbagh": ["Shahbagh crossing", "Shishu Park gate"],
+    "New Market": ["New Market gate 2", "Nilkhet book market"], "Banani": ["Banani Road 11", "Kakoli bus stop"],
+    "Rampura": ["Rampura bridge", "Rampura TV centre"], "Mohammadpur": ["Mohammadpur bus stand", "Town Hall market"],
+    "Khilgaon": ["Khilgaon railgate", "Khilgaon Taltola market"], "Sadarghat": ["Sadarghat launch terminal", "Victoria Park"],
+}
+# What happened and what was taken, a few versions per kind of theft
+STORIES = {
+    "phone_snatching": [
+        ("Two men on a motorbike grabbed my phone while I was talking on the footpath and sped away.", "Samsung Galaxy A54 phone"),
+        ("I was holding my phone at the rickshaw stand when a young man snatched it and ran into a lane.", "iPhone 12, black cover"),
+        ("Someone reached through the bus window at the signal and pulled the phone out of my hand.", "Xiaomi Redmi Note 13 phone"),
+        ("A man on a bicycle snatched my phone while I was checking a map on the roadside.", "Realme 11 phone"),
+    ],
+    "bag_snatching": [
+        ("A motorbike came close to my rickshaw and the pillion rider pulled my handbag off my lap.", "Brown handbag with wallet, NID card and keys"),
+        ("Two men on a motorbike snatched my shoulder bag while I was walking to the bus stop.", "Black shoulder bag with laptop charger and 3,500 taka"),
+        ("While I was crossing the road, a man pulled my bag and jumped onto a waiting motorbike.", "Handbag with phone and 2,000 taka"),
+    ],
+    "pickpocket": [
+        ("The bus was very crowded; when I got off I found my wallet missing from my back pocket.", "Wallet with 4,200 taka and bank card"),
+        ("In the market crowd someone opened the zip of my backpack and took my purse.", "Purse with 2,800 taka"),
+    ],
+    "motorbike_theft": [
+        ("I parked my motorbike outside the shop for ten minutes; when I came back it was gone.", "Black Honda Shine 125 motorbike"),
+        ("My motorbike was stolen from in front of my office building during the afternoon.", "Red Bajaj Pulsar 150 motorbike"),
+    ],
+    "bicycle_theft": [
+        ("I locked my bicycle to the railing near the gate, but the lock was cut and the bicycle taken.", "Blue Phoenix bicycle"),
+    ],
+    "cng_theft": [
+        ("I left my CNG auto-rickshaw parked by the road while having tea; it was driven away.", "Green CNG auto-rickshaw"),
+    ],
+    "shop_theft": [
+        ("Two customers kept me busy at the counter while a third took mobile phones from the display.", "4 new mobile phones from the display"),
+        ("The shutter lock of my shop was broken at night and cash was taken from the drawer.", "About 18,000 taka from the cash drawer"),
+    ],
+    "burglary": [
+        ("Our flat was empty for the evening; the door lock was broken and the almirah opened.", "Gold jewellery and 25,000 taka"),
+        ("Thieves came in through the kitchen window grill at night and took a laptop and phones.", "HP laptop and two phones"),
+    ],
+}
+
 TYPES = ["phone_snatching"] * 5 + ["bag_snatching"] * 3 + ["pickpocket"] * 2 + ["motorbike_theft", "bicycle_theft",
                                                                                  "cng_theft", "shop_theft", "burglary"]
 
@@ -59,10 +109,10 @@ def _accounts(db, now: datetime) -> dict:
     for a in DEMO_ACCOUNTS:
         found = db.users.find_one({"phone": a["phone"]})
         if found:
-            db.users.update_one({"_id": found["_id"]}, {"$set": {"is_demo": True}})
+            db.users.update_one({"_id": found["_id"]}, {"$set": {"is_demo": True, "name_bn": found.get("name_bn") or a["name_bn"]}})
         else:
             db.users.insert_one({
-                "name_en": a["name_en"], "name_bn": "", "phone": a["phone"],
+                "name_en": a["name_en"], "name_bn": a["name_bn"], "phone": a["phone"],
                 "password_hash": hash_password(a["password"]), "role": a["role"], "status": "active",
                 "phone_verified_at": now, "failed_logins": 0, "locked_until": None, "created_at": now,
                 "deleted_at": None, "is_demo": True})
@@ -73,22 +123,25 @@ def _accounts(db, now: datetime) -> dict:
 def _report(db, owner: dict, n: int, rng: random.Random, now: datetime, status: str) -> dict:
     lng0, lat0, place = rng.choice(HOTSPOTS)
     lng, lat = move_point(lng0, lat0, rng)  # spread around the hotspot
-    # at least 2 days old, so the demo victims can still send a live report (limit: 5 per 24 hours)
-    occurred = now - timedelta(days=rng.uniform(2, 29))
-    occurred = occurred.replace(hour=rng.choice([8, 9, 12, 13, 17, 18, 19, 20, 21, 22]), minute=rng.randrange(60))
+    # at least 2 days old, so the demo victims can still send a live report (limit: 5 per 24 hours).
+    # The hour is a busy time of day IN DHAKA (morning rush, lunch, evening), then stored as UTC.
+    day = (now - timedelta(days=rng.uniform(2, 29))).astimezone(DHAKA)
+    occurred = day.replace(hour=rng.choice([8, 9, 10, 13, 17, 18, 19, 20, 21]), minute=rng.randrange(60),
+                           second=0, microsecond=0).astimezone(timezone.utc)
     if occurred > now:
         occurred -= timedelta(days=1)
     station = db.police_stations.find_one({"location": {"$near": {"$geometry": {"type": "Point", "coordinates": [lng, lat]}}}})
     areas = find_area_ids(lat, lng)
     theft = rng.choice(TYPES)
+    story, stolen = rng.choice(STORIES[theft])
     return {
         "user_id": owner["_id"], "status": status, "theft_type": theft, "occurred_at": occurred,
         "submitted_at": occurred + timedelta(minutes=rng.randint(40, 300)),
         "location": {"type": "Point", "coordinates": [lng, lat]},
         "public_location": {"type": "Point", "coordinates": list(move_point(lng, lat, rng))} if status == "ALERTED" else None,
         "thana_id": areas["thana_id"], "ward_id": areas["ward_id"],
-        "landmark": f"Near {place} (demo)", "description": DEMO_TEXT, "stolen_items": "Demo item",
-        "gd": {"type": "GD", "number": str(1000 + n), "date": occurred,
+        "landmark": f"Near {rng.choice(LANDMARKS[place])}", "description": story, "stolen_items": stolen,
+        "gd": {"type": "GD", "number": str(rng.randint(120, 2400)), "date": occurred,
                "police_station_id": station["_id"] if station else None},
         "gd_hash": hashlib.sha256(f"demo|{n}".encode()).hexdigest(), "gd_active": True,
         "is_demo": True, "demo_seed": True,
@@ -99,7 +152,7 @@ def _phones_near(db, lng: float, lat: float, radius_m: int) -> int:
     return db.virtual_phones.count_documents({"location": {"$geoWithin": {"$centerSphere": [[lng, lat], radius_m / 6_378_100]}}})
 
 
-def add(seed: int = 7, reports: int = 30, now: datetime | None = None) -> dict:
+def add(seed: int = 7, reports: int = 8, waiting: int = 0, now: datetime | None = None) -> dict:
     """Add the demo data. Running it twice first removes the old demo data, so nothing is doubled."""
     now = now or datetime.now(timezone.utc)
     db = get_db()
@@ -122,11 +175,11 @@ def add(seed: int = 7, reports: int = 30, now: datetime | None = None) -> dict:
         doc["_id"] = rid
         decided = doc["submitted_at"] + timedelta(minutes=rng.randint(5, 40))
         db.decisions.insert_one({"report_id": rid, "verifier_id": verifier["_id"], "decision": "approve",
-                                 "reason": "", "note": "Demo", "created_at": decided, "is_demo": True})
+                                 "reason": "", "note": "Sample data", "created_at": decided, "is_demo": True})
         texts = template(doc, now)
         lng, lat = doc["location"]["coordinates"]
         db.alerts.insert_one({
-            "report_id": rid, "area_id": doc["ward_id"], "text_en": "[DEMO] " + texts["text_en"], "text_bn": "[ডেমো] " + texts["text_bn"],
+            "report_id": rid, "area_id": doc["ward_id"], "text_en": texts["text_en"], "text_bn": texts["text_bn"],
             "center": doc["location"], "radius_m": 1000, "status": "sent", "towers": rng.randint(4, 9),
             "phones": _phones_near(db, lng, lat, 1000), "push_sent": 0, "push_failed": 0,
             "queued_at": decided, "sent_at": decided + timedelta(seconds=rng.uniform(2, 9)),
@@ -134,9 +187,9 @@ def add(seed: int = 7, reports: int = 30, now: datetime | None = None) -> dict:
             "is_demo": True, "demo_seed": True})
         made += 1
 
-    # Two reports waiting for review (one looks fine, one has warnings for the verifier to explain)
-    waiting = 0
-    for n in range(reports, reports + 2):
+    # Optional reports waiting for review (tests use them; the second has a warning for the verifier to explain)
+    made_waiting = 0
+    for n in range(reports, reports + waiting):
         doc = _report(db, victims[1], n, rng, now, "PENDING_REVIEW")
         doc["occurred_at"] = now - timedelta(hours=3 + n - reports)
         doc["submitted_at"] = now - timedelta(minutes=50 + 30 * (n - reports))
@@ -145,42 +198,11 @@ def add(seed: int = 7, reports: int = 30, now: datetime | None = None) -> dict:
             doc["gd"]["number"] = "X/99"  # an unusual GD number -> a warning
         rid = db.reports.insert_one(doc).inserted_id
         refresh_checks(rid)
-        waiting += 1
+        made_waiting += 1
 
-    figures = _crime_figures(db, rng, now)
-    return {"reports": made, "waiting": waiting, "crime_figures": figures, "accounts": len(users)}
-
-
-def _crime_figures(db, rng: random.Random, now: datetime) -> int:
-    """Monthly figures for every thana for the last 6 whole months (busier in the old city)."""
-    cats = list(db.crime_categories.find({"is_active": True}))
-    base = {"snatching": 6, "robbery": 3, "burglary": 3, "vehicle_theft": 2, "motorbike_theft": 2,
-            "murder": 0.3, "rape": 0.3, "kidnapping": 0.4, "other": 4}
-    busy = {"kotwali", "lalbagh", "chawkbazar", "bangshal", "sutrapur", "motijheel", "paltan", "shahbagh",
-            "tejgaon", "mirpur", "jatrabari"}
-    months = []
-    for back in range(1, 7):  # the 6 whole months before this one
-        year, month = now.year, now.month - back
-        while month <= 0:
-            month += 12
-            year -= 1
-        months.append(datetime(year, month, 1, tzinfo=timezone.utc))
-    # Never overwrite figures an admin entered
-    taken = {(s["area_id"], s["category_id"], s["month"]) for s in db.crime_stats.find(
-        {"month": {"$in": months}, "source": {"$ne": DEMO_SOURCE}}, {"area_id": 1, "category_id": 1, "month": 1})}
-    ops = []
-    for month in months:
-        for area in db.areas.find({"type": "thana"}, {"code": 1, "size_km2": 1}):
-            factor = (2.2 if any(b in area["code"] for b in busy) else 1.0) * min(3.0, max(0.6, (area.get("size_km2") or 5) / 6))
-            for c in cats:
-                if (area["_id"], c["_id"], month) in taken:
-                    continue
-                value = max(0, round(rng.gauss(base.get(c["key"], 1) * factor, 1.2)))
-                key = {"area_id": area["_id"], "category_id": c["_id"], "month": month}
-                ops.append(UpdateOne(key, {"$set": {**key, "count": value, "source": DEMO_SOURCE, "updated_at": now}}, upsert=True))
-    if ops:
-        db.crime_stats.bulk_write(ops, ordered=False)
-    return len(ops)
+    # Crime figures are no longer made up here: they are counted from the newspaper dataset
+    # (app/modules/crime/news_figures.py, scripts/import_news_figures.py).
+    return {"reports": made, "waiting": made_waiting, "crime_figures": 0, "accounts": len(users)}
 
 
 def remove(keep_accounts: bool = False) -> dict:
@@ -193,26 +215,16 @@ def remove(keep_accounts: bool = False) -> dict:
     else:  # flagged ones, plus any report a demo account sent while practising
         query = {"$or": [{"is_demo": True}, {"user_id": {"$in": demo_users}}]}
     report_ids = [r["_id"] for r in db.reports.find(query, {"_id": 1})]
-    alert_ids = [a["_id"] for a in db.alerts.find({"report_id": {"$in": report_ids}}, {"_id": 1})]
-
-    from app import storage  # here, so importing this file never touches the disk
-    for photo in db.report_photos.find({"report_id": {"$in": report_ids}}):
-        storage.delete(photo["storage_key"])
-    db.report_photos.delete_many({"report_id": {"$in": report_ids}})
-    db.virtual_inbox.delete_many({"alert_id": {"$in": alert_ids}})
-    db.alert_deliveries.delete_many({"alert_id": {"$in": alert_ids}})
-    db.alerts.delete_many({"_id": {"$in": alert_ids}})
-    db.decisions.delete_many({"report_id": {"$in": report_ids}})
-    for scan in db.gd_scans.find({"report_id": {"$in": report_ids}}, {"storage_key": 1}):  # Task 29
-        storage.delete(scan["storage_key"])
-    db.gd_scans.delete_many({"report_id": {"$in": report_ids}})
-    result = {"reports": db.reports.delete_many({"_id": {"$in": report_ids}}).deleted_count,
-              "alerts": len(alert_ids),
+    from app.modules.admin.reports import erase_reports  # here, so importing this file never touches the disk
+    erased = erase_reports(report_ids)  # reports + photos + alerts + decisions + GD scans
+    result = {"reports": erased["reports"],
+              "alerts": erased["alerts"],
               "crime_figures": db.crime_stats.delete_many({"source": DEMO_SOURCE}).deleted_count,
               "accounts": 0}
     if not keep_accounts:
         db.sessions.delete_many({"user_id": {"$in": demo_users}})
         db.push_subscriptions.delete_many({"user_id": {"$in": demo_users}})
+        db.sms_follows.delete_many({"user_id": {"$in": demo_users}})
         db.virtual_phones.delete_many({"owner_id": {"$in": demo_users}, "is_test": True})
         from app.modules.ocr.service import delete_for_user
         for uid in demo_users:
