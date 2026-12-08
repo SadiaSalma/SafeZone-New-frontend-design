@@ -16,6 +16,7 @@ from app.modules.reports.service import seed_gd_formats
 from app.modules.simulator.network import build_network
 from app.security import hash_nid, hash_password
 from app.setup_db import apply_schema
+from helpers import admin_sends_alert  # a verifier verifies, an admin sends (8 Dec 2026)
 
 pytestmark = pytest.mark.skipif(
     not database_status()["ok"],
@@ -72,13 +73,15 @@ def send_alert(db, at=RAMNA) -> dict:
         "gd": {"type": "GD", "number": str(next(_n)), "date": theft.date().isoformat(), "police_station": "ramna-model-ps"}}).json()["id"]
     staff.post(f"/api/v1/review/{report_id}/claim", headers=SAFE)
     assert staff.post(f"/api/v1/review/{report_id}/approve", json={}, headers=SAFE).status_code == 200
+    admin_sends_alert(report_id)
     sender.run_once()
     return db.alerts.find_one({"report_id": ObjectId(report_id)})
 
 
 def test_alert_view_and_red_phones(db):
     alert = send_alert(db)
-    staff = account(db, "verifier")
+    assert account(db, "verifier").get(f"/api/v1/admin/simulator/alerts/{alert['_id']}").status_code == 403  # verifiers only review
+    staff = account(db, "admin")
     view = staff.get(f"/api/v1/admin/simulator/alerts/{alert['_id']}").json()
     assert view["radius_m"] == 1000 and view["phones"] == alert["phones"] and len(view["tower_ids"]) == alert["towers"]
 
@@ -92,7 +95,7 @@ def test_alert_view_and_red_phones(db):
 def test_one_phones_inbox(db):
     alert = send_alert(db)
     phone_id = db.virtual_inbox.find_one({"alert_id": alert["_id"]})["phone_id"]
-    inbox = account(db, "verifier").get(f"/api/v1/admin/simulator/phones/{phone_id}/inbox").json()
+    inbox = account(db, "admin").get(f"/api/v1/admin/simulator/phones/{phone_id}/inbox").json()
     assert inbox["tower"].startswith("T-") and inbox["messages"][0]["text_en"] == alert["text_en"]
     assert account(db).get(f"/api/v1/admin/simulator/phones/{phone_id}/inbox").status_code == 403  # victims can't look
 

@@ -9,7 +9,8 @@ The job works through the "queued" alerts one by one:
   3. Find every virtual phone on those towers and put the alert in their inbox
      (in batches of 1000; the unique index (phone, alert) means a retry never gives a phone two copies).
   4. One delivery record per tower (upserted, so a retry doesn't double it).
-  5. Web push to people who follow the area (Task 23 plugs in here).
+  5. Web push to people who follow the area (Task 23 plugs in here),
+     and an SMS to the test numbers through our Android phone (sms.py), when SMS alerts are switched on.
   6. Mark the alert "sent" with the counts and how many seconds it took; the report becomes ALERTED;
      the victim is told how many phones were warned.
 
@@ -25,6 +26,7 @@ from pymongo.errors import BulkWriteError
 
 from app.audit import write_audit
 from app.db import get_db
+from app.modules.alerts.sms import sms_for_alert, sms_for_followers
 from app.modules.push.service import notify_user, push_for_alert
 from app.notify import send_notice
 
@@ -95,7 +97,11 @@ def deliver(alert: dict) -> dict:
             for t in towers])
 
     push_sent, push_failed = push_for_alert(alert)  # Task 23: people who follow this area
-    return {"towers": len(towers), "phones": phones_reached, "push_sent": push_sent, "push_failed": push_failed}
+    sms_sent, sms_failed = sms_for_alert(alert)  # SMS through our Android phone: the test numbers
+    follower_sent, follower_failed = sms_for_followers(alert)  # and users who chose SMS for this area
+    sms_sent, sms_failed = sms_sent + follower_sent, sms_failed + follower_failed
+    return {"towers": len(towers), "phones": phones_reached, "push_sent": push_sent, "push_failed": push_failed,
+            "sms_sent": sms_sent, "sms_failed": sms_failed}
 
 
 def _finish(alert: dict, counts: dict) -> None:

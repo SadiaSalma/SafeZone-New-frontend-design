@@ -5,14 +5,16 @@ routes.py (push) - Task 23: browser push notifications. Anyone may follow areas 
   POST /api/v1/push/subscribe     follow areas with this browser
   POST /api/v1/push/unsubscribe   stop all notifications for this browser
   POST /api/v1/push/status        which areas this browser follows
+  GET  /api/v1/push/sms           (logged in) the areas I get alerts for by SMS
+  PUT  /api/v1/push/sms           (logged in) choose those areas; an empty list stops SMS alerts
 """
 from typing import Literal
 
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field, HttpUrl
 
-from app.deps import get_optional_user
-from app.modules.push import service
+from app.deps import get_current_user, get_optional_user
+from app.modules.push import service, sms_follow
 from app.ratelimit import check_limit
 
 router = APIRouter(prefix="/api/v1/push", tags=["Notifications"])
@@ -54,3 +56,20 @@ def unsubscribe(data: EndpointIn):
 def push_status(data: EndpointIn):
     return service.status(str(data.endpoint))
 
+
+
+# ---------------------------------------------------------------- alerts by SMS (logged-in users)
+class SmsFollowIn(BaseModel):
+    areas: list[str] = Field(default_factory=list, max_length=20, description="Area codes; [] = stop SMS alerts")
+    lang: Literal["en", "bn"] = "en"
+
+
+@router.get("/sms", summary="The areas I get alerts for by SMS")
+def sms_status(user: dict = Depends(get_current_user)):
+    return sms_follow.status(user)
+
+
+@router.put("/sms", summary="Choose the areas I get alerts for by SMS")
+def sms_save(data: SmsFollowIn, user: dict = Depends(get_current_user)):
+    check_limit(f"sms-follow:{user['_id']}", 30, 3600)
+    return sms_follow.save(user, data.areas, data.lang)

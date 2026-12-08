@@ -18,6 +18,7 @@ from app.modules.reports.service import seed_gd_formats
 from app.schema import THEFT_TYPES
 from app.security import hash_nid, hash_password
 from app.setup_db import apply_schema
+from helpers import admin_sends_alert  # a verifier verifies, an admin sends (8 Dec 2026)
 
 pytestmark = pytest.mark.skipif(
     not database_status()["ok"],
@@ -64,11 +65,11 @@ def account(db, role="victim", name="Nila Rahman"):
     return browser
 
 
-def new_report(victim, number, theft_type="phone_snatching"):
+def new_report(victim, number, theft_type="phone_snatching", landmark="House 12, Road 5"):
     theft = datetime.now(DHAKA) - timedelta(hours=1)
     answer = victim.post("/api/v1/reports", headers=SAFE, json={
         "theft_type": theft_type, "occurred_at": theft.isoformat(), "lat": 23.7932, "lng": 90.4144,
-        "landmark": "House 12, Road 5", "stolen_items": "Samsung A54",
+        "landmark": landmark, "stolen_items": "Samsung A54",
         "gd": {"type": "GD", "number": number, "date": theft.date().isoformat(), "police_station": "gulshan-ps"}})
     assert answer.status_code == 201, answer.text
     return answer.json()["id"]
@@ -82,9 +83,6 @@ def new_report(victim, number, theft_type="phone_snatching"):
     ("Write to someone@example.com", "email"),
     ("GD no. 4512 was filed", "gd_number"),
     ("জিডি নং ৪৫১২", "gd_number"),
-    ("Near House 12", "house_number"),
-    ("Flat 3B was broken into", "house_number"),
-    ("বাড়ি ১২ এর সামনে", "house_number"),
     ("Tokai boys did it", "blaming"),
     ("রোহিঙ্গা লোকেরা নিয়েছে", "blaming"),
 ])
@@ -101,16 +99,35 @@ def test_a_normal_warning_is_fine():
     assert check_text("Phone snatching near Gulshan (Ward 19) around 9 PM today. Stay alert.") == []
 
 
+@pytest.mark.parametrize("text", ["Mugging at Sector 6, Road 6, Uttara at 11 PM", "Near House 12, Road 5",
+                                  "Flat 3B was broken into", "বাড়ি ১২, রোড ৬ এর সামনে"])
+def test_the_exact_street_is_allowed(text):
+    assert check_text(text) == []  # since 8 Dec 2026: alerts say exactly where, so people know which street to avoid
+
+
 # ---------------------------------------------------------------- the template
-def test_template_uses_only_safe_facts(db):
+def test_template_says_where_from_the_report_but_nothing_about_the_victim(db):
     victim = account(db)
     report = db.reports.find_one({"_id": ObjectId(new_report(victim, "9001"))})
     texts = template(report)
-    assert "Gulshan" in texts["text_en"] and "গুলশান" in texts["text_bn"]
-    assert "Phone snatching" in texts["text_en"] and "ফোন ছিনতাইয়ের" in texts["text_bn"]
+    assert "Phone snatching at House 12, Road 5, Gulshan" in texts["text_en"]  # the landmark the victim wrote
+    assert "গুলশান" in texts["text_bn"] and "(House 12, Road 5)" in texts["text_bn"]
+    assert "ফোন ছিনতাইয়ের" in texts["text_bn"]
     for text in texts.values():
-        assert "9001" not in text and "House" not in text and "Samsung" not in text and "Nila" not in text
+        assert "9001" not in text and "Samsung" not in text and "Nila" not in text
         assert check_text(text, ["Nila", "Rahman"], "9001") == []
+
+
+def test_template_exact_time_and_no_landmark(db):
+    saved = db.reports.find_one({"_id": ObjectId(new_report(account(db), "9010"))})
+    report = dict(saved, landmark="", occurred_at=datetime(2026, 12, 8, 17, 20, tzinfo=timezone.utc))
+    texts = template(report, now=datetime(2026, 12, 8, 17, 50, tzinfo=timezone.utc))  # 11:20 PM Dhaka time
+    assert "Phone snatching near Gulshan" in texts["text_en"] and "today at 11:20 PM." in texts["text_en"]
+    assert "আজ রাত ১১টা ২০ মিনিটে গুলশান" in texts["text_bn"]
+    on_the_hour = template(dict(report, occurred_at=datetime(2026, 12, 8, 17, 0, tzinfo=timezone.utc),
+                                landmark="near Jamuna Future Park."), now=report["occurred_at"])
+    assert "Phone snatching near Jamuna Future Park, Gulshan" in on_the_hour["text_en"]
+    assert "today at 11 PM." in on_the_hour["text_en"] and "রাত ১১টায়" in on_the_hour["text_bn"]
 
 
 def test_template_passes_the_filter_for_every_theft_type(db):
@@ -149,10 +166,12 @@ def approve(staff, report_id, body=None):
     return staff.post(f"/api/v1/review/{report_id}/approve", json=body or {}, headers=SAFE)
 
 
-def test_approve_creates_one_queued_alert(db):
+def test_a_verifier_only_verifies_and_the_admin_sends_the_alert(db):
     report_id = new_report(account(db), "9400")
     answer = approve(account(db, "verifier"), report_id)
-    assert answer.status_code == 200
+    assert answer.status_code == 200 and answer.json() == {"status": "VERIFIED", "alert": "not_sent"}
+    assert db.alerts.count_documents({}) == 0  # no alert from a verifier (8 Dec 2026)
+    admin_sends_alert(report_id)
     alert = db.alerts.find_one({"report_id": ObjectId(report_id)})
     assert alert["status"] == "queued" and alert["radius_m"] == 1000 and alert["text_en"].startswith("SafeZone alert:")
     assert db.reports.find_one({"_id": ObjectId(report_id)})["alert_text"]["source"] == "template"
@@ -165,7 +184,7 @@ def test_an_unsafe_edited_text_blocks_approval(db):
     staff = account(db, "verifier")
     answer = approve(staff, report_id, {"text_en": "Phone stolen from House 12. Call 01712345678.", "text_bn": "সতর্ক থাকুন।"})
     assert answer.status_code == 422 and answer.json()["error"]["code"] == "alert_privacy"
-    assert "House" in answer.json()["error"]["fields"]["text_en"] or "house" in answer.json()["error"]["fields"]["text_en"].lower()
+    assert answer.json()["error"]["fields"]["text_en"] == "Phone numbers are not allowed."  # "House 12" itself is fine now
     assert db.reports.find_one({"_id": ObjectId(report_id)})["status"] == "PENDING_REVIEW"
     assert db.alerts.count_documents({}) == 0  # nothing was sent
 
@@ -175,6 +194,7 @@ def test_a_safe_edited_text_is_used(db):
     body = {"text_en": "SafeZone alert: phone snatching near Gulshan 2 circle this morning. Stay alert.",
             "text_bn": "সেফজোন সতর্কবার্তা: আজ সকালে গুলশান ২ গোলচত্বরে ফোন ছিনতাই হয়েছে। সতর্ক থাকুন।"}
     assert approve(account(db, "verifier"), report_id, body).status_code == 200
+    admin_sends_alert(report_id)  # uses the text saved at verification
     alert = db.alerts.find_one({"report_id": ObjectId(report_id)})
     assert alert["text_en"] == body["text_en"] and alert["text_bn"] == body["text_bn"]
     assert db.reports.find_one({"_id": ObjectId(report_id)})["alert_text"]["source"] == "edited"
@@ -190,3 +210,32 @@ def test_a_name_that_is_also_a_place_does_not_block_the_template(db):
     other = new_report(account(db, name="Gulshan Akter"), "9701")
     answer = approve(staff, other, {"text_en": "Phone snatched from Akter near Gulshan.", "text_bn": "সতর্ক থাকুন।"})
     assert answer.status_code == 422 and "name" in answer.json()["error"]["fields"]["text_en"]
+
+
+# ---------------------------------------------------------------- the area named in the details wins (8 Dec 2026)
+def area_name(db, area_id):
+    return db.areas.find_one({"_id": area_id}, {"name_en": 1})["name_en"] if area_id else None
+
+
+@pytest.mark.parametrize("landmark, thana", [
+    ("Uttara sector 6 , road 6", "Uttara"),   # pin dropped in Gulshan, but the victim wrote Uttara
+    ("near Mirpur 10 circle", "Mirpur"),
+    ("উত্তরা সেক্টর ৬", "Uttara"),              # written in Bangla
+    ("near Banani Road 11", "Gulshan"),        # a well-known place inside a thana
+    ("House 12, Road 5", "Gulshan"),           # no place named: the pin decides
+])
+def test_the_area_named_in_the_details_wins_over_the_pin(db, landmark, thana):
+    report = db.reports.find_one({"_id": ObjectId(new_report(account(db), f"95{len(landmark):02d}", landmark=landmark))})
+    assert area_name(db, report["thana_id"]) == thana
+    if thana != "Gulshan":
+        assert thana in template(report)["text_en"]
+
+
+def test_an_older_report_gets_the_named_area_when_approved(db):
+    report_id = new_report(account(db), "9800", landmark="Uttara sector 6, road 6")
+    gulshan = db.areas.find_one({"name_en": "Gulshan", "type": "thana"})["_id"]
+    db.reports.update_one({"_id": ObjectId(report_id)}, {"$set": {"thana_id": gulshan}})  # as it was saved before
+    assert approve(account(db, "admin"), report_id).status_code == 200
+    report = db.reports.find_one({"_id": ObjectId(report_id)})
+    assert area_name(db, report["thana_id"]) == "Uttara"
+    assert "Sector 6, road 6, Uttara" in report["alert_text"]["en"] or "sector 6, road 6, Uttara" in report["alert_text"]["en"]

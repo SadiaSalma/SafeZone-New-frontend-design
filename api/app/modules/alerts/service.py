@@ -91,5 +91,5 @@ def new_alert(report: dict, texts: dict, now: datetime | None = None) -> dict:
         "sent_at": None,
         "attempts": 0,
         "lease_until": None,
-        "towers": 0, "phones": 0, "push_sent": 0, "push_failed": 0,
+        "towers": 0, "phones": 0, "push_sent": 0, "push_failed": 0, "sms_sent": 0, "sms_failed": 0,
     }

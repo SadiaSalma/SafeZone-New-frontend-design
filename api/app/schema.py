@@ -93,12 +93,20 @@ COLLECTIONS: dict[str, dict] = {
                                "name": "one_account_per_nid"}),
         ],
     },
+    "user_messages": {  # 8 Dec 2026: messages from an admin to one person (admin/profile.py)
+        "validator": rules(
+            ["user_id", "text", "created_at"],
+            {"user_id": ID, "from_id": ID_OR_NULL, "text": STRING, "created_at": DATE, "read_at": DATE_OR_NULL,
+             "sms": one_of("off", "sent", "failed", "no_number", "not_set_up")},
+        ),
+        "indexes": [({"user_id": 1, "created_at": -1}, {"name": "by_user"})],
+    },
     "otp_codes": {
         "validator": rules(
             ["target", "channel", "purpose", "code_hash", "attempts", "expires_at"],
             {
                 "target": STRING,  # the mobile number the code was sent to (+8801XXXXXXXXX)
-                "channel": one_of("demo_screen", "console", "sms"),
+                "channel": one_of("demo_screen", "console", "sms", "textbee"),
                 "purpose": one_of("register", "reset", "delete"),
                 "code_hash": STRING,
                 "attempts": WHOLE_NUMBER,
@@ -262,6 +270,7 @@ COLLECTIONS: dict[str, dict] = {
                 "radius_m": WHOLE_NUMBER,
                 "status": one_of("queued", "sending", "sent", "failed"),  # R5 adds "sending"
                 "towers": WHOLE_NUMBER, "phones": WHOLE_NUMBER, "push_sent": WHOLE_NUMBER, "push_failed": WHOLE_NUMBER,
+                "sms_sent": WHOLE_NUMBER, "sms_failed": WHOLE_NUMBER,  # SMS through our Android phone
                 "queued_at": DATE, "sent_at": DATE_OR_NULL, "seconds_to_send": NUMBER,
                 "attempts": WHOLE_NUMBER, "lease_until": DATE_OR_NULL, "last_error": STRING,  # R5
             },
@@ -272,11 +281,26 @@ COLLECTIONS: dict[str, dict] = {
             ({"center": "2dsphere"}, {"name": "center_map"}),
         ],
     },
+    # ===== "From the news": Dhaka thefts found in newspaper RSS feeds (not verified; facts and link only) =====
+    "news_items": {
+        "validator": rules(
+            ["source", "url", "title", "published_at", "theft_type", "hidden", "fetched_at"],
+            {"source": STRING, "source_name": STRING, "url": STRING, "title": STRING, "published_at": DATE,
+             "theft_type": one_of(*THEFT_TYPES), "area_id": ID_OR_NULL, "area_code": STRING, "found_in": STRING,
+             "hidden": BOOL, "fetched_at": DATE},
+        ),
+        "indexes": [
+            ({"url": 1}, {"unique": True, "name": "one_per_story"}),
+            ({"hidden": 1, "published_at": -1}, {"name": "newest_first"}),
+            ({"area_code": 1, "published_at": -1}, {"name": "by_area"}),
+        ],
+    },
     "alert_deliveries": {
         "validator": rules(
             ["alert_id", "channel", "target", "status"],
-            {"alert_id": ID, "channel": one_of("sim_broadcast", "web_push"), "target": STRING,
-             "count": WHOLE_NUMBER, "status": STRING, "error": STRING, "sent_at": DATE_OR_NULL},
+            {"alert_id": ID, "channel": one_of("sim_broadcast", "web_push", "sms"), "target": STRING,
+             "count": WHOLE_NUMBER, "status": STRING, "error": STRING, "sent_at": DATE_OR_NULL,
+             "gateway_id": STRING},  # "sms": the SMS phone's message id
         ),
         "indexes": [({"alert_id": 1, "channel": 1, "target": 1}, {"unique": True, "name": "one_per_target"})],  # R5
     },
@@ -311,6 +335,17 @@ COLLECTIONS: dict[str, dict] = {
         "indexes": [
             ({"endpoint": 1}, {"unique": True, "name": "endpoint_unique"}),
             ({"area_ids": 1}, {"name": "followers_of_area"}),
+        ],
+    },
+    # Logged-in users who want alerts for their areas as an SMS on their verified number (one per user)
+    "sms_follows": {
+        "validator": rules(
+            ["user_id", "area_ids", "lang", "updated_at"],
+            {"user_id": ID, "area_ids": ARRAY, "lang": one_of("en", "bn"), "created_at": DATE, "updated_at": DATE},
+        ),
+        "indexes": [
+            ({"user_id": 1}, {"unique": True, "name": "one_per_user"}),
+            ({"area_ids": 1}, {"name": "sms_followers_of_area"}),
         ],
     },
     # ===== Crime statistics =====
