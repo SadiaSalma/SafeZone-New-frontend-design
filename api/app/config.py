@@ -23,9 +23,10 @@ class Settings(BaseSettings):
 
     # --- One-time codes, sent to the MOBILE NUMBER ---
     # How codes reach people:
-    #   "demo_screen" - shown on the website in a "Demo SMS" box + printed in the backend (development only, free)
+    #   "demo_screen" - shown on the website in a "SMS code" box + printed in the backend (development only, free)
     #   "console"     - printed in the backend window only (development only, free)
     #   "sms"         - a real SMS through BulkSMSBD (needs the SMS settings below; costs about 0.25-0.35 Tk/SMS)
+    #   "textbee"     - a real SMS from our own Android phone with the textbee app (needs TEXTBEE_API_KEY)
     otp_channel: str = "demo_screen"
     otp_secret: str = "dev-only-change-me"  # used to scramble codes before saving them
     otp_minutes: int = 10  # how long a code stays valid
@@ -34,6 +35,27 @@ class Settings(BaseSettings):
     sms_api_url: str = "https://bulksmsbd.net/api/smsapi"
     sms_api_key: str = ""  # from the BulkSMSBD dashboard - keep it secret
     sms_sender_id: str = ""  # the approved sender ID / number shown on the SMS
+
+    # textbee (only needed when otp_channel = "textbee"): https://textbee.dev
+    # Our own Android phone sends the SMS with its SIM. Free plan: 50 SMS a day, 300 a month, one phone.
+    textbee_api_url: str = "https://api.textbee.dev/api/v1/gateway/send-sms"
+    textbee_api_key: str = ""  # SECRET: from the textbee dashboard - only in .env
+    textbee_timeout_seconds: int = 15
+
+    # --- SMS ALERTS through our own Android phone (the free "SMS Gateway for Android" app, SMSGate) ---
+    # The laptop has no SIM: it asks the phone (over Wi-Fi / hotspot) to send the SMS with the phone's SIM.
+    # For the demo the alert goes only to the TEST NUMBERS below (no SMS to real users, no cost surprises).
+    sms_alerts: bool = False  # switch SMS alerts on/off
+    sms_alert_gateway: str = "smsgate"  # which phone app sends them: "smsgate" or "textbee" (uses TEXTBEE_API_KEY)
+    smsgate_url: str = ""  # the app's send address: "http://<phone address>:8080/message" (local server)
+    #                        or "https://api.sms-gate.app/3rdparty/v1/messages" (cloud server)
+    smsgate_user: str = ""  # the Username shown in the app
+    smsgate_password: str = ""  # SECRET: the Password shown in the app - only in .env
+    sms_alert_numbers: str = ""  # test numbers, comma-separated: 01712345678,01812345678
+    sms_alert_language: str = "en"  # "en" (1-2 SMS) or "bn" (Bangla is longer: about 3 SMS)
+    sms_alert_max: int = 20  # never more than this many SMS for one alert (cost + the SIM's safety)
+    smsgate_timeout_seconds: int = 15
+    sms_follower_max: int = 50  # alert SMS to users who chose "SMS" for the area: at most this many per alert
 
     # --- Log-in "tickets" (design doc 5.1 and Section 9) ---
     jwt_secret: str = "dev-only-change-me-to-a-long-random-text"  # signs the short ticket
@@ -90,6 +112,8 @@ class Settings(BaseSettings):
 
     # --- Background jobs (Task 22) ---
     background_jobs: bool = True  # the alert worker; tests switch it off
+    news_feeds: bool = True  # read the newspapers' RSS feeds ("From the news")
+    news_every_minutes: int = 60  # how often; at most once an hour, to be polite to the newspapers
 
     # --- Reading GD photos with OCR (Task 29, Design Revisions R10) ---
     tesseract_cmd: str = ""  # empty = find tesseract.exe automatically (PATH or C:\Program Files\Tesseract-OCR)
@@ -101,6 +125,13 @@ class Settings(BaseSettings):
     scans_per_hour: int = 10  # per person
     scan_keep_hours: int = 24  # a scan that never became part of a report is deleted after this
     scan_keep_days_after_decision: int = 30  # R8: GD photos are deleted 30 days after the decision
+
+    # AI help chatbot (Google Gemini). Empty key = the chat says "not switched on yet".
+    gemini_api_key: str = ""  # SECRET: only in .env, made at https://aistudio.google.com/apikey
+    gemini_model: str = "gemini-3.5-flash-lite"  # stable and on Google's free tier (checked 4 Dec 2026)
+    gemini_timeout_seconds: int = 30
+    chat_per_hour_per_ip: int = 30  # questions one computer/phone may ask in an hour
+    chat_per_day_total: int = 400  # whole site, per day: stays under the free tier's daily limit
 
     # Read values from the .env file in the folder where we start the server.
     model_config = SettingsConfigDict(env_file=".env")
