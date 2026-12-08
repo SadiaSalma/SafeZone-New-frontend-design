@@ -33,6 +33,12 @@ DEFAULT_CATEGORIES = [
     ("motorbike_theft", "Motorbike theft", "মোটরসাইকেল চুরি", 3),
     ("burglary", "Burglary", "সিঁধেল চুরি", 3),
     ("other", "Other crimes", "অন্যান্য অপরাধ", 1),
+    # Added 5 Dec 2026 for the newspaper crime dataset (news_figures.py), which has these kinds too.
+    # Weights chosen by the team (admins can change them): assault and arson near robbery, theft and drugs low.
+    ("assault", "Assault", "মারধর / হামলা", 5),
+    ("arson", "Arson / explosives", "অগ্নিসংযোগ / বিস্ফোরক", 5),
+    ("theft", "Theft", "চুরি", 2),
+    ("drugs", "Drugs / smuggling", "মাদক / চোরাচালান", 2),
 ]
 
 

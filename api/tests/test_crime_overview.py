@@ -91,8 +91,9 @@ def test_period_category_and_level(db):
     only_burglary = visitor.get("/api/v1/public/crime/overview", params={"months": 12, "category": "burglary"}).json()
     assert [a["code"] for a in only_burglary["top10"]] == ["gulshan"]
     assert only_burglary["by_category"] == [{"key": "burglary", "name_en": "Burglary", "name_bn": "সিঁধেল চুরি", "count": 9}]
-    # Wards are ranked on their own (no figures for wards here)
-    assert visitor.get("/api/v1/public/crime/overview", params={"months": 12, "level": "ward"}).json()["top10"] == []
+    # Wards are ranked on their own; with no ward figures they only get estimates from their thana
+    wards = visitor.get("/api/v1/public/crime/overview", params={"months": 12, "level": "ward"}).json()
+    assert wards["top10"] and all(w["estimated"] for w in wards["top10"])
     assert visitor.get("/api/v1/public/crime/overview", params={"months": 2}).status_code == 422
     assert visitor.get("/api/v1/public/crime/overview", params={"category": "aliens"}).status_code == 422
 
@@ -100,3 +101,39 @@ def test_period_category_and_level(db):
 def test_this_months_figures_are_not_counted_yet(db):
     figure(db, "ramna", "robbery", 5, months_ago=0)  # this month: not finished, not counted
     assert visitor.get("/api/v1/public/crime/overview", params={"months": 1}).json()["areas_with_data"] == 0
+
+
+def test_a_ward_gets_an_estimate_from_its_thana(db):
+    figure(db, "ramna", "robbery", 4)  # 4 x 6 = 24
+    ramna = db.areas.find_one({"code": "ramna"})
+    inside = [w for w in db.areas.find({"type": "ward", "thana_ids": [ramna["_id"]]})]  # wards only in Ramna
+    assert inside
+    body = visitor.get("/api/v1/public/crime/overview", params={"months": 3, "level": "ward"}).json()
+    rows = {a["code"]: a for a in body["areas"]}
+    ward = inside[0]
+    row = rows[ward["code"]]
+    assert row["estimated"] is True and row["from"][0]["code"] == "ramna"
+    assert row["score"] == round(24 / ramna["size_km2"], 2)  # same crimes per km² as its thana
+    assert row["total"] == round(4 / ramna["size_km2"] * ward["size_km2"])
+    assert body["estimated_areas"] >= len(inside) and body["by_category"][0]["key"] == "robbery"
+    # Wards with the same score (a tie) get the same rank and level
+    tied = [rows[w["code"]] for w in inside]
+    assert len({(r["rank"], r["level"]) for r in tied}) == 1
+    far = db.areas.find_one({"type": "ward", "thana_ids": {"$nin": [ramna["_id"]]}})
+    # A ward whose thana had no crimes this period is not left empty: a real 0, shown as Low, naming its thana
+    empty = rows[far["code"]]
+    assert empty["zero"] is True and empty["score"] == 0 and empty["total"] == 0 and empty["level"] == "low"
+    assert "estimated" not in empty and empty["from"] and body["zero_areas"] >= 1
+    assert all(r["level"] != "no_data" for r in rows.values())  # no grey ward left
+    assert empty["code"] not in {r["code"] for r in body["top10"]}
+    # With no figures at all in the period, wards stay "No data" (nothing to count from)
+    quiet = visitor.get("/api/v1/public/crime/overview", params={"months": 3, "level": "ward", "category": "murder"}).json()
+    assert all(a["level"] == "no_data" for a in quiet["areas"]) and quiet["zero_areas"] == 0
+
+    # A ward with real figures of its own keeps them (not an estimate)
+    figure(db, ward["code"], "murder", 1)
+    own = next(a for a in visitor.get("/api/v1/public/crime/overview", params={"months": 3, "level": "ward"}).json()["areas"]
+               if a["code"] == ward["code"])
+    assert "estimated" not in own and own["total"] == 1
+    # Thanas are never estimated
+    assert not any(a.get("estimated") for a in visitor.get("/api/v1/public/crime/overview", params={"months": 3}).json()["areas"])
