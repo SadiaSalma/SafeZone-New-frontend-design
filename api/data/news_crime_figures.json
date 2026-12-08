@@ -1,0 +1,9656 @@
+{
+"about": "Monthly crime counts per Dhaka thana, counted from newspaper crime reports. Totals only. Made by app/modules/crime/news_figures.py from SafeZone_Dhaka_crimes_MERGED_real_and_synthetic_time.csv",
+"made": "2026-12-04",
+"source": "Crimes reported in Dhaka newspapers 2013-2026 (The Daily Star, Bangla Tribune, Dhaka Tribune, The Daily Ittefaq, Desh Rupantor, Prothom Alo, Samakal, The Business Standard, New Age, Prothom Alo English, Channel 24), counted by SafeZone per thana and month - newspaper reports, not official police statistics",
+"rows_in_dataset": 3010,
+"reports_counted": 2295,
+"left_out": {
+"no thana (only 'Dhaka')": 449,
+"same crime in another newspaper": 200,
+"no known date": 66
+},
+"figures": [
+{
+"area": "adabor",
+"category": "arson",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "assault",
+"month": "2021-08",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "assault",
+"month": "2025-09",
+"count": 7
+},
+{
+"area": "adabor",
+"category": "assault",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "assault",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "assault",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "motorbike_theft",
+"month": "2018-05",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "murder",
+"month": "2017-09",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "murder",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "murder",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "other",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "other",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "robbery",
+"month": "2020-03",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "robbery",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "robbery",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "robbery",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "snatching",
+"month": "2021-09",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "snatching",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "snatching",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "snatching",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "snatching",
+"month": "2026-06",
+"count": 2
+},
+{
+"area": "adabor",
+"category": "theft",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "adabor",
+"category": "theft",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "badda",
+"category": "arson",
+"month": "2023-12",
+"count": 1
+},
+{
+"area": "badda",
+"category": "arson",
+"month": "2025-12",
+"count": 3
+},
+{
+"area": "badda",
+"category": "arson",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "badda",
+"category": "assault",
+"month": "2013-11",
+"count": 1
+},
+{
+"area": "badda",
+"category": "assault",
+"month": "2015-08",
+"count": 1
+},
+{
+"area": "badda",
+"category": "assault",
+"month": "2016-02",
+"count": 1
+},
+{
+"area": "badda",
+"category": "assault",
+"month": "2018-02",
+"count": 1
+},
+{
+"area": "badda",
+"category": "assault",
+"month": "2018-04",
+"count": 1
+},
+{
+"area": "badda",
+"category": "assault",
+"month": "2019-08",
+"count": 1
+},
+{
+"area": "badda",
+"category": "assault",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "badda",
+"category": "burglary",
+"month": "2014-07",
+"count": 1
+},
+{
+"area": "badda",
+"category": "burglary",
+"month": "2020-07",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2015-08",
+"count": 3
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2015-10",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2016-08",
+"count": 2
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2017-07",
+"count": 3
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2017-09",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2017-11",
+"count": 3
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2017-12",
+"count": 2
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2018-02",
+"count": 2
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2018-04",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2018-06",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2018-07",
+"count": 2
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2019-07",
+"count": 3
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2019-12",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2020-07",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2020-08",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2020-11",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2021-01",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2021-04",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2021-10",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2022-04",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2023-12",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2024-09",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "badda",
+"category": "murder",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "badda",
+"category": "other",
+"month": "2017-06",
+"count": 1
+},
+{
+"area": "badda",
+"category": "other",
+"month": "2024-02",
+"count": 1
+},
+{
+"area": "badda",
+"category": "robbery",
+"month": "2015-06",
+"count": 1
+},
+{
+"area": "badda",
+"category": "robbery",
+"month": "2019-09",
+"count": 1
+},
+{
+"area": "badda",
+"category": "robbery",
+"month": "2020-07",
+"count": 1
+},
+{
+"area": "badda",
+"category": "robbery",
+"month": "2021-08",
+"count": 1
+},
+{
+"area": "badda",
+"category": "robbery",
+"month": "2021-11",
+"count": 1
+},
+{
+"area": "badda",
+"category": "robbery",
+"month": "2023-06",
+"count": 1
+},
+{
+"area": "badda",
+"category": "robbery",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "badda",
+"category": "robbery",
+"month": "2024-08",
+"count": 1
+},
+{
+"area": "badda",
+"category": "robbery",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "badda",
+"category": "robbery",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "badda",
+"category": "snatching",
+"month": "2016-03",
+"count": 2
+},
+{
+"area": "badda",
+"category": "snatching",
+"month": "2018-01",
+"count": 1
+},
+{
+"area": "badda",
+"category": "snatching",
+"month": "2018-08",
+"count": 1
+},
+{
+"area": "badda",
+"category": "snatching",
+"month": "2023-02",
+"count": 1
+},
+{
+"area": "badda",
+"category": "snatching",
+"month": "2023-04",
+"count": 1
+},
+{
+"area": "badda",
+"category": "snatching",
+"month": "2023-07",
+"count": 1
+},
+{
+"area": "badda",
+"category": "snatching",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "badda",
+"category": "snatching",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "badda",
+"category": "snatching",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "badda",
+"category": "snatching",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "badda",
+"category": "snatching",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "badda",
+"category": "theft",
+"month": "2017-06",
+"count": 1
+},
+{
+"area": "badda",
+"category": "theft",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "badda",
+"category": "theft",
+"month": "2025-04",
+"count": 1
+},
+{
+"area": "badda",
+"category": "theft",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "badda",
+"category": "theft",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "arson",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "assault",
+"month": "2021-05",
+"count": 3
+},
+{
+"area": "bangshal",
+"category": "assault",
+"month": "2022-03",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "assault",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "murder",
+"month": "2016-11",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "murder",
+"month": "2021-10",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "murder",
+"month": "2025-01",
+"count": 2
+},
+{
+"area": "bangshal",
+"category": "robbery",
+"month": "2021-04",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "robbery",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "snatching",
+"month": "2013-04",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "snatching",
+"month": "2016-09",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "snatching",
+"month": "2018-01",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "snatching",
+"month": "2020-09",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "snatching",
+"month": "2022-03",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "snatching",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "snatching",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "theft",
+"month": "2024-01",
+"count": 1
+},
+{
+"area": "bangshal",
+"category": "theft",
+"month": "2026-04",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "arson",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "assault",
+"month": "2016-11",
+"count": 3
+},
+{
+"area": "biman-bandar",
+"category": "assault",
+"month": "2017-11",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "assault",
+"month": "2018-12",
+"count": 3
+},
+{
+"area": "biman-bandar",
+"category": "assault",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2015-05",
+"count": 2
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2015-08",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2015-09",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2016-02",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2016-03",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2016-06",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2016-08",
+"count": 2
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2017-05",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2017-09",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2017-10",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2018-01",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2018-07",
+"count": 2
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2018-08",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2018-09",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2018-10",
+"count": 2
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2019-03",
+"count": 8
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2019-04",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2019-05",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2019-06",
+"count": 3
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2019-08",
+"count": 3
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2019-09",
+"count": 3
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2019-10",
+"count": 2
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2019-11",
+"count": 2
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2019-12",
+"count": 3
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2020-02",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2020-08",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2020-09",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2021-01",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2021-03",
+"count": 2
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2021-05",
+"count": 2
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2021-07",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2021-09",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2021-10",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2022-01",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2023-05",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2023-08",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2023-11",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2025-05",
+"count": 2
+},
+{
+"area": "biman-bandar",
+"category": "drugs",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "murder",
+"month": "2015-11",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "murder",
+"month": "2020-12",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "murder",
+"month": "2026-04",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "murder",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "other",
+"month": "2017-02",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "other",
+"month": "2023-04",
+"count": 2
+},
+{
+"area": "biman-bandar",
+"category": "other",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "rape",
+"month": "2024-05",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "robbery",
+"month": "2021-10",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "robbery",
+"month": "2022-10",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "robbery",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "snatching",
+"month": "2015-08",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "snatching",
+"month": "2015-11",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "snatching",
+"month": "2022-08",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "snatching",
+"month": "2022-09",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "snatching",
+"month": "2022-10",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "snatching",
+"month": "2023-03",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "snatching",
+"month": "2023-11",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "snatching",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "snatching",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "snatching",
+"month": "2026-08",
+"count": 4
+},
+{
+"area": "biman-bandar",
+"category": "theft",
+"month": "2016-09",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "theft",
+"month": "2019-09",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "theft",
+"month": "2020-02",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "theft",
+"month": "2023-09",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "theft",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "biman-bandar",
+"category": "theft",
+"month": "2025-11",
+"count": 2
+},
+{
+"area": "biman-bandar",
+"category": "theft",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "cantonment",
+"category": "assault",
+"month": "2015-11",
+"count": 1
+},
+{
+"area": "cantonment",
+"category": "assault",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "cantonment",
+"category": "burglary",
+"month": "2025-04",
+"count": 1
+},
+{
+"area": "chak-bazar",
+"category": "arson",
+"month": "2015-03",
+"count": 1
+},
+{
+"area": "chak-bazar",
+"category": "arson",
+"month": "2023-12",
+"count": 1
+},
+{
+"area": "chak-bazar",
+"category": "assault",
+"month": "2016-06",
+"count": 1
+},
+{
+"area": "chak-bazar",
+"category": "murder",
+"month": "2016-05",
+"count": 1
+},
+{
+"area": "chak-bazar",
+"category": "murder",
+"month": "2022-09",
+"count": 1
+},
+{
+"area": "chak-bazar",
+"category": "murder",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "chak-bazar",
+"category": "robbery",
+"month": "2022-11",
+"count": 2
+},
+{
+"area": "chak-bazar",
+"category": "snatching",
+"month": "2021-08",
+"count": 1
+},
+{
+"area": "chak-bazar",
+"category": "snatching",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "kidnapping",
+"month": "2021-01",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "murder",
+"month": "2020-02",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "murder",
+"month": "2020-03",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "murder",
+"month": "2021-01",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "murder",
+"month": "2021-05",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "murder",
+"month": "2023-10",
+"count": 2
+},
+{
+"area": "dakshinkhan",
+"category": "murder",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "murder",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "murder",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "murder",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "murder",
+"month": "2026-11",
+"count": 2
+},
+{
+"area": "dakshinkhan",
+"category": "robbery",
+"month": "2016-10",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "robbery",
+"month": "2018-03",
+"count": 2
+},
+{
+"area": "dakshinkhan",
+"category": "robbery",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "snatching",
+"month": "2022-03",
+"count": 1
+},
+{
+"area": "dakshinkhan",
+"category": "theft",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "darus-salam",
+"category": "arson",
+"month": "2016-05",
+"count": 1
+},
+{
+"area": "darus-salam",
+"category": "arson",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "darus-salam",
+"category": "murder",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "darus-salam",
+"category": "robbery",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "darus-salam",
+"category": "snatching",
+"month": "2014-06",
+"count": 1
+},
+{
+"area": "darus-salam",
+"category": "theft",
+"month": "2016-09",
+"count": 1
+},
+{
+"area": "demra",
+"category": "arson",
+"month": "2013-11",
+"count": 1
+},
+{
+"area": "demra",
+"category": "arson",
+"month": "2015-03",
+"count": 1
+},
+{
+"area": "demra",
+"category": "arson",
+"month": "2023-10",
+"count": 1
+},
+{
+"area": "demra",
+"category": "arson",
+"month": "2023-11",
+"count": 1
+},
+{
+"area": "demra",
+"category": "drugs",
+"month": "2016-12",
+"count": 1
+},
+{
+"area": "demra",
+"category": "drugs",
+"month": "2024-05",
+"count": 1
+},
+{
+"area": "demra",
+"category": "kidnapping",
+"month": "2017-05",
+"count": 1
+},
+{
+"area": "demra",
+"category": "murder",
+"month": "2015-12",
+"count": 1
+},
+{
+"area": "demra",
+"category": "murder",
+"month": "2019-01",
+"count": 1
+},
+{
+"area": "demra",
+"category": "murder",
+"month": "2022-01",
+"count": 1
+},
+{
+"area": "demra",
+"category": "murder",
+"month": "2022-06",
+"count": 1
+},
+{
+"area": "demra",
+"category": "murder",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "demra",
+"category": "murder",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "demra",
+"category": "other",
+"month": "2017-06",
+"count": 1
+},
+{
+"area": "demra",
+"category": "rape",
+"month": "2022-10",
+"count": 1
+},
+{
+"area": "demra",
+"category": "rape",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "demra",
+"category": "robbery",
+"month": "2016-02",
+"count": 1
+},
+{
+"area": "demra",
+"category": "robbery",
+"month": "2016-03",
+"count": 2
+},
+{
+"area": "demra",
+"category": "robbery",
+"month": "2019-09",
+"count": 1
+},
+{
+"area": "demra",
+"category": "robbery",
+"month": "2022-02",
+"count": 1
+},
+{
+"area": "demra",
+"category": "robbery",
+"month": "2023-09",
+"count": 2
+},
+{
+"area": "demra",
+"category": "robbery",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "demra",
+"category": "robbery",
+"month": "2026-05",
+"count": 2
+},
+{
+"area": "demra",
+"category": "snatching",
+"month": "2018-02",
+"count": 1
+},
+{
+"area": "demra",
+"category": "snatching",
+"month": "2018-06",
+"count": 1
+},
+{
+"area": "demra",
+"category": "snatching",
+"month": "2018-08",
+"count": 1
+},
+{
+"area": "demra",
+"category": "snatching",
+"month": "2019-03",
+"count": 1
+},
+{
+"area": "demra",
+"category": "snatching",
+"month": "2025-06",
+"count": 1
+},
+{
+"area": "demra",
+"category": "theft",
+"month": "2020-08",
+"count": 1
+},
+{
+"area": "demra",
+"category": "theft",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "arson",
+"month": "2015-03",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "arson",
+"month": "2023-12",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "arson",
+"month": "2024-08",
+"count": 3
+},
+{
+"area": "dhanmondi",
+"category": "arson",
+"month": "2025-11",
+"count": 3
+},
+{
+"area": "dhanmondi",
+"category": "arson",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "arson",
+"month": "2026-09",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "arson",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2018-08",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2022-05",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2022-10",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2023-02",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2024-01",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2024-05",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2024-08",
+"count": 3
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2024-09",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2025-08",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2026-06",
+"count": 3
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "assault",
+"month": "2026-11",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "burglary",
+"month": "2014-07",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "burglary",
+"month": "2021-12",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "burglary",
+"month": "2025-01",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "burglary",
+"month": "2026-11",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "drugs",
+"month": "2018-03",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "murder",
+"month": "2019-07",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "murder",
+"month": "2019-11",
+"count": 8
+},
+{
+"area": "dhanmondi",
+"category": "murder",
+"month": "2022-10",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "murder",
+"month": "2022-12",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "murder",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "murder",
+"month": "2025-11",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "murder",
+"month": "2026-01",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "murder",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "other",
+"month": "2020-06",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "other",
+"month": "2025-04",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "rape",
+"month": "2023-07",
+"count": 3
+},
+{
+"area": "dhanmondi",
+"category": "robbery",
+"month": "2021-02",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "robbery",
+"month": "2023-07",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "robbery",
+"month": "2024-05",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "robbery",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "robbery",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "robbery",
+"month": "2025-03",
+"count": 3
+},
+{
+"area": "dhanmondi",
+"category": "robbery",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "robbery",
+"month": "2026-09",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "robbery",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2013-05",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2013-08",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2013-09",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2013-10",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2014-11",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2015-03",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2016-06",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2016-09",
+"count": 3
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2018-01",
+"count": 3
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2018-04",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2023-07",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2023-09",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2023-11",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2024-10",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2025-07",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2026-08",
+"count": 2
+},
+{
+"area": "dhanmondi",
+"category": "snatching",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "theft",
+"month": "2021-12",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "theft",
+"month": "2022-01",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "theft",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "dhanmondi",
+"category": "theft",
+"month": "2026-11",
+"count": 4
+},
+{
+"area": "gendaria",
+"category": "assault",
+"month": "2016-06",
+"count": 1
+},
+{
+"area": "gendaria",
+"category": "drugs",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "gendaria",
+"category": "murder",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "gendaria",
+"category": "murder",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "gendaria",
+"category": "murder",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "gendaria",
+"category": "robbery",
+"month": "2016-06",
+"count": 1
+},
+{
+"area": "gendaria",
+"category": "snatching",
+"month": "2016-06",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "arson",
+"month": "2015-01",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "arson",
+"month": "2015-03",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "arson",
+"month": "2021-02",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "arson",
+"month": "2023-11",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "arson",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "arson",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "arson",
+"month": "2026-11",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2016-07",
+"count": 24
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2016-08",
+"count": 4
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2016-09",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2016-10",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2016-12",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2017-01",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2017-02",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2017-03",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2017-04",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2017-05",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2017-06",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2017-07",
+"count": 21
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2017-10",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2017-11",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2017-12",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2018-02",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2018-03",
+"count": 3
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2018-04",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2018-06",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2018-07",
+"count": 7
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2018-08",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2019-01",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2019-06",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2019-07",
+"count": 4
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2019-11",
+"count": 5
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2020-03",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2020-08",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2021-07",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2022-09",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2023-07",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2023-10",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2025-10",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "assault",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "burglary",
+"month": "2013-07",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "burglary",
+"month": "2019-04",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "drugs",
+"month": "2017-05",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "drugs",
+"month": "2022-05",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "drugs",
+"month": "2022-09",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "kidnapping",
+"month": "2015-05",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "kidnapping",
+"month": "2016-07",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "kidnapping",
+"month": "2017-08",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2016-04",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2016-07",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2016-10",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2017-07",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2017-11",
+"count": 4
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2017-12",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2018-06",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2019-07",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2021-02",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2021-05",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2024-05",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2024-09",
+"count": 3
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2025-03",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2025-04",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2025-08",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2026-03",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "murder",
+"month": "2026-09",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "other",
+"month": "2019-07",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "other",
+"month": "2019-11",
+"count": 4
+},
+{
+"area": "gulshan",
+"category": "other",
+"month": "2020-02",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "other",
+"month": "2021-09",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "other",
+"month": "2022-08",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "other",
+"month": "2023-01",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "other",
+"month": "2024-02",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "other",
+"month": "2025-07",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "other",
+"month": "2025-08",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "other",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "other",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2017-03",
+"count": 11
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2017-05",
+"count": 34
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2017-06",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2017-07",
+"count": 8
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2017-08",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2017-10",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2017-12",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2018-02",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2018-03",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2019-01",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2019-02",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2019-03",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2021-11",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "rape",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "robbery",
+"month": "2013-05",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "robbery",
+"month": "2015-09",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "robbery",
+"month": "2016-08",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "robbery",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "robbery",
+"month": "2024-09",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "robbery",
+"month": "2025-01",
+"count": 5
+},
+{
+"area": "gulshan",
+"category": "robbery",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "robbery",
+"month": "2026-09",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "robbery",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "snatching",
+"month": "2014-12",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "snatching",
+"month": "2015-06",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "snatching",
+"month": "2016-02",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "snatching",
+"month": "2020-03",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "snatching",
+"month": "2023-08",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "snatching",
+"month": "2024-06",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "snatching",
+"month": "2025-01",
+"count": 3
+},
+{
+"area": "gulshan",
+"category": "snatching",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "snatching",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "snatching",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "snatching",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2013-07",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2014-03",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2016-09",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2018-04",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2019-04",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2020-06",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2020-07",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2020-08",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2020-09",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2021-02",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2024-06",
+"count": 2
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "theft",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "vehicle_theft",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "gulshan",
+"category": "vehicle_theft",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "arson",
+"month": "2024-01",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "arson",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "assault",
+"month": "2013-10",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "assault",
+"month": "2018-04",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "assault",
+"month": "2022-09",
+"count": 2
+},
+{
+"area": "hazaribagh",
+"category": "assault",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "assault",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "drugs",
+"month": "2018-05",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "murder",
+"month": "2015-03",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "murder",
+"month": "2016-01",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "murder",
+"month": "2020-09",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "murder",
+"month": "2021-04",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "murder",
+"month": "2024-01",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "murder",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "murder",
+"month": "2025-06",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "murder",
+"month": "2025-08",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "murder",
+"month": "2026-01",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "murder",
+"month": "2026-02",
+"count": 2
+},
+{
+"area": "hazaribagh",
+"category": "murder",
+"month": "2026-07",
+"count": 2
+},
+{
+"area": "hazaribagh",
+"category": "rape",
+"month": "2018-04",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "robbery",
+"month": "2017-06",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "robbery",
+"month": "2017-08",
+"count": 3
+},
+{
+"area": "hazaribagh",
+"category": "robbery",
+"month": "2019-04",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "robbery",
+"month": "2023-07",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "robbery",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "robbery",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "snatching",
+"month": "2013-03",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "snatching",
+"month": "2016-06",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "snatching",
+"month": "2017-09",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "snatching",
+"month": "2017-10",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "snatching",
+"month": "2017-11",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "snatching",
+"month": "2018-01",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "snatching",
+"month": "2022-04",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "snatching",
+"month": "2024-05",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "snatching",
+"month": "2024-09",
+"count": 1
+},
+{
+"area": "hazaribagh",
+"category": "theft",
+"month": "2016-12",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2013-11",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2013-12",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2015-01",
+"count": 3
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2015-03",
+"count": 4
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2015-07",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2016-01",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2016-03",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2016-04",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2021-03",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2022-11",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2023-11",
+"count": 4
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2026-09",
+"count": 6
+},
+{
+"area": "jatrabari",
+"category": "arson",
+"month": "2026-11",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2015-03",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2015-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2017-01",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2023-01",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2023-05",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2024-08",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2024-09",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2025-08",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2026-02",
+"count": 3
+},
+{
+"area": "jatrabari",
+"category": "assault",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "burglary",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "drugs",
+"month": "2018-05",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "drugs",
+"month": "2021-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "drugs",
+"month": "2022-08",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "drugs",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "kidnapping",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "motorbike_theft",
+"month": "2022-11",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2013-08",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2013-09",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2015-03",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2017-02",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2019-02",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2019-04",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2019-07",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2021-08",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2021-11",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2021-12",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2022-02",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2022-07",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2022-08",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2023-01",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2023-05",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2023-06",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2023-07",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2024-06",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2024-08",
+"count": 4
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2024-09",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2025-12",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2026-02",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2026-04",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "murder",
+"month": "2026-11",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "other",
+"month": "2021-04",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "rape",
+"month": "2015-08",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "rape",
+"month": "2017-04",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "rape",
+"month": "2020-03",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2013-09",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2015-03",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2016-04",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2016-05",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2016-10",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2017-06",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2017-07",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2017-09",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2017-12",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2020-01",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2025-07",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "robbery",
+"month": "2026-05",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2014-06",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2015-12",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2016-01",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2016-05",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2017-08",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2017-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2017-12",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2019-05",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2019-06",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2019-07",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2020-05",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2020-09",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2021-01",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2021-05",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2021-08",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2021-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2022-04",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2022-08",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2022-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2023-01",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2023-09",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2023-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2023-11",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2024-01",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2024-02",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2024-05",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2025-04",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2025-08",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2025-10",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2025-12",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2026-04",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2026-05",
+"count": 2
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2026-08",
+"count": 4
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "snatching",
+"month": "2026-11",
+"count": 7
+},
+{
+"area": "jatrabari",
+"category": "theft",
+"month": "2015-12",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "theft",
+"month": "2020-01",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "theft",
+"month": "2020-07",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "theft",
+"month": "2024-02",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "theft",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "theft",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "theft",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "theft",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "jatrabari",
+"category": "theft",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "murder",
+"month": "2021-06",
+"count": 3
+},
+{
+"area": "kadamtali",
+"category": "murder",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "murder",
+"month": "2025-08",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "murder",
+"month": "2025-09",
+"count": 2
+},
+{
+"area": "kadamtali",
+"category": "murder",
+"month": "2026-12",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "rape",
+"month": "2017-07",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "robbery",
+"month": "2017-11",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "robbery",
+"month": "2018-03",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "robbery",
+"month": "2018-08",
+"count": 2
+},
+{
+"area": "kadamtali",
+"category": "robbery",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "robbery",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "snatching",
+"month": "2013-08",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "snatching",
+"month": "2014-12",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "snatching",
+"month": "2016-01",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "snatching",
+"month": "2016-12",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "snatching",
+"month": "2023-09",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "snatching",
+"month": "2024-09",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "snatching",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "snatching",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "snatching",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "theft",
+"month": "2013-08",
+"count": 1
+},
+{
+"area": "kadamtali",
+"category": "theft",
+"month": "2021-01",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "arson",
+"month": "2023-11",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "arson",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "assault",
+"month": "2024-09",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "assault",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "assault",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "burglary",
+"month": "2015-07",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "murder",
+"month": "2015-12",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "murder",
+"month": "2022-05",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "murder",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "murder",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "other",
+"month": "2026-04",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "snatching",
+"month": "2013-05",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "snatching",
+"month": "2013-11",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "snatching",
+"month": "2021-05",
+"count": 1
+},
+{
+"area": "kafrul",
+"category": "theft",
+"month": "2021-12",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "murder",
+"month": "2016-04",
+"count": 4
+},
+{
+"area": "kalabagan",
+"category": "murder",
+"month": "2021-11",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "murder",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "murder",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "murder",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "other",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "other",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "rape",
+"month": "2021-01",
+"count": 5
+},
+{
+"area": "kalabagan",
+"category": "rape",
+"month": "2021-02",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "rape",
+"month": "2021-03",
+"count": 2
+},
+{
+"area": "kalabagan",
+"category": "robbery",
+"month": "2016-10",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "robbery",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "snatching",
+"month": "2013-09",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "snatching",
+"month": "2015-08",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "snatching",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "theft",
+"month": "2022-09",
+"count": 1
+},
+{
+"area": "kalabagan",
+"category": "theft",
+"month": "2026-12",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "assault",
+"month": "2017-07",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "assault",
+"month": "2022-10",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "assault",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "drugs",
+"month": "2018-03",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "drugs",
+"month": "2023-10",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "drugs",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "motorbike_theft",
+"month": "2018-04",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "murder",
+"month": "2019-04",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "murder",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "murder",
+"month": "2020-11",
+"count": 2
+},
+{
+"area": "kamrangir-char",
+"category": "murder",
+"month": "2021-01",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "murder",
+"month": "2021-07",
+"count": 2
+},
+{
+"area": "kamrangir-char",
+"category": "murder",
+"month": "2025-04",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "murder",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "murder",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "murder",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "rape",
+"month": "2019-10",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "rape",
+"month": "2020-01",
+"count": 2
+},
+{
+"area": "kamrangir-char",
+"category": "rape",
+"month": "2020-03",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "rape",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "rape",
+"month": "2026-01",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "robbery",
+"month": "2021-01",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "robbery",
+"month": "2026-07",
+"count": 2
+},
+{
+"area": "kamrangir-char",
+"category": "snatching",
+"month": "2013-03",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "snatching",
+"month": "2018-10",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "snatching",
+"month": "2022-09",
+"count": 2
+},
+{
+"area": "kamrangir-char",
+"category": "snatching",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "snatching",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "kamrangir-char",
+"category": "theft",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "arson",
+"month": "2023-12",
+"count": 2
+},
+{
+"area": "khilgaon",
+"category": "arson",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "assault",
+"month": "2020-05",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "assault",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "burglary",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2016-03",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2016-07",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2017-05",
+"count": 2
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2018-06",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2022-04",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2022-12",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2025-08",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "murder",
+"month": "2026-11",
+"count": 2
+},
+{
+"area": "khilgaon",
+"category": "other",
+"month": "2018-11",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "other",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "rape",
+"month": "2016-04",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "rape",
+"month": "2021-01",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "robbery",
+"month": "2016-04",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "robbery",
+"month": "2017-11",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "robbery",
+"month": "2019-04",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "robbery",
+"month": "2021-01",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "robbery",
+"month": "2024-10",
+"count": 2
+},
+{
+"area": "khilgaon",
+"category": "robbery",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2013-02",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2014-09",
+"count": 3
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2014-12",
+"count": 2
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2016-12",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2017-12",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2018-10",
+"count": 2
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2018-11",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2019-07",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2019-08",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2020-03",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2021-02",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2021-05",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2022-01",
+"count": 2
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2022-07",
+"count": 2
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2024-01",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2024-08",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "snatching",
+"month": "2025-10",
+"count": 3
+},
+{
+"area": "khilgaon",
+"category": "theft",
+"month": "2018-03",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "theft",
+"month": "2021-06",
+"count": 1
+},
+{
+"area": "khilgaon",
+"category": "theft",
+"month": "2026-03",
+"count": 3
+},
+{
+"area": "khilkhet",
+"category": "arson",
+"month": "2023-11",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "assault",
+"month": "2016-12",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "assault",
+"month": "2023-11",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "assault",
+"month": "2025-03",
+"count": 2
+},
+{
+"area": "khilkhet",
+"category": "assault",
+"month": "2026-01",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "burglary",
+"month": "2022-10",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "murder",
+"month": "2019-11",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "murder",
+"month": "2021-05",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "murder",
+"month": "2023-12",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "murder",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "murder",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "other",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "rape",
+"month": "2024-06",
+"count": 2
+},
+{
+"area": "khilkhet",
+"category": "rape",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "robbery",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "snatching",
+"month": "2020-01",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "snatching",
+"month": "2020-07",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "snatching",
+"month": "2021-05",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "snatching",
+"month": "2024-09",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "snatching",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "khilkhet",
+"category": "snatching",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "kotwali",
+"category": "arson",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "kotwali",
+"category": "robbery",
+"month": "2019-12",
+"count": 1
+},
+{
+"area": "kotwali",
+"category": "snatching",
+"month": "2021-09",
+"count": 1
+},
+{
+"area": "kotwali",
+"category": "snatching",
+"month": "2024-10",
+"count": 2
+},
+{
+"area": "kotwali",
+"category": "snatching",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "kotwali",
+"category": "snatching",
+"month": "2025-08",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "arson",
+"month": "2015-03",
+"count": 2
+},
+{
+"area": "lalbagh",
+"category": "arson",
+"month": "2015-04",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "arson",
+"month": "2015-06",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "arson",
+"month": "2015-08",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "arson",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "assault",
+"month": "2014-03",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "assault",
+"month": "2020-08",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "assault",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "assault",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "murder",
+"month": "2016-12",
+"count": 2
+},
+{
+"area": "lalbagh",
+"category": "murder",
+"month": "2021-09",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "murder",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "murder",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "murder",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "murder",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "rape",
+"month": "2015-07",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "rape",
+"month": "2022-02",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "robbery",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "snatching",
+"month": "2015-03",
+"count": 2
+},
+{
+"area": "lalbagh",
+"category": "snatching",
+"month": "2017-07",
+"count": 2
+},
+{
+"area": "lalbagh",
+"category": "snatching",
+"month": "2020-08",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "snatching",
+"month": "2020-09",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "snatching",
+"month": "2024-04",
+"count": 2
+},
+{
+"area": "lalbagh",
+"category": "snatching",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "lalbagh",
+"category": "snatching",
+"month": "2024-12",
+"count": 2
+},
+{
+"area": "lalbagh",
+"category": "theft",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "arson",
+"month": "2013-11",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "arson",
+"month": "2021-11",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "arson",
+"month": "2023-11",
+"count": 6
+},
+{
+"area": "mirpur",
+"category": "arson",
+"month": "2025-10",
+"count": 4
+},
+{
+"area": "mirpur",
+"category": "arson",
+"month": "2025-11",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "arson",
+"month": "2026-09",
+"count": 3
+},
+{
+"area": "mirpur",
+"category": "arson",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "arson",
+"month": "2026-11",
+"count": 14
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2013-03",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2013-05",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2015-05",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2015-06",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2015-12",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2016-04",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2016-10",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2017-08",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2018-07",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2018-08",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2022-03",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2022-06",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2022-09",
+"count": 4
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2022-10",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2023-06",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2023-07",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2023-10",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2023-11",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2024-05",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2024-08",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2025-02",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2026-01",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2026-05",
+"count": 3
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2026-09",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "assault",
+"month": "2026-11",
+"count": 5
+},
+{
+"area": "mirpur",
+"category": "drugs",
+"month": "2018-06",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "drugs",
+"month": "2019-11",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "drugs",
+"month": "2024-05",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "drugs",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "drugs",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "kidnapping",
+"month": "2017-04",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "motorbike_theft",
+"month": "2014-07",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2013-03",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2015-07",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2015-08",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2016-02",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2017-04",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2017-05",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2017-09",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2017-11",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2018-02",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2018-09",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2019-10",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2019-12",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2020-08",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2020-12",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2021-05",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2023-01",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2023-05",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2024-03",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2025-06",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2025-08",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2025-11",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2026-01",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2026-06",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "murder",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "other",
+"month": "2019-01",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "other",
+"month": "2019-04",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "other",
+"month": "2021-12",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "rape",
+"month": "2017-09",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "rape",
+"month": "2018-05",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "rape",
+"month": "2020-01",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "rape",
+"month": "2025-09",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2014-10",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2016-04",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2018-06",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2021-07",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2022-07",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2024-03",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2024-10",
+"count": 3
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2025-06",
+"count": 4
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2026-04",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "robbery",
+"month": "2026-09",
+"count": 3
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2013-08",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2014-10",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2014-11",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2016-04",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2016-12",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2017-03",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2017-07",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2018-03",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2018-04",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2020-09",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2021-09",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2022-03",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2022-06",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2022-10",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2023-03",
+"count": 3
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2023-12",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2024-09",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2025-02",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2025-04",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2025-05",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2025-06",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2026-01",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2026-09",
+"count": 3
+},
+{
+"area": "mirpur",
+"category": "snatching",
+"month": "2026-11",
+"count": 2
+},
+{
+"area": "mirpur",
+"category": "theft",
+"month": "2016-09",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "theft",
+"month": "2019-12",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "theft",
+"month": "2024-03",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "theft",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "theft",
+"month": "2026-07",
+"count": 3
+},
+{
+"area": "mirpur",
+"category": "theft",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "mirpur",
+"category": "theft",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "arson",
+"month": "2015-02",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "arson",
+"month": "2015-03",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "arson",
+"month": "2023-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "arson",
+"month": "2023-12",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "arson",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "arson",
+"month": "2025-11",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "arson",
+"month": "2026-11",
+"count": 3
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2016-01",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2016-03",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2017-08",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2017-09",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2020-02",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2021-03",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2022-06",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2026-05",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2026-06",
+"count": 3
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "assault",
+"month": "2026-11",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "burglary",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2018-05",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2018-06",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2018-09",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2019-03",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2020-03",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2020-12",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2024-05",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2025-09",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "drugs",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "kidnapping",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "kidnapping",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2017-04",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2017-07",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2017-11",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2018-07",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2020-02",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2024-09",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2025-11",
+"count": 3
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2025-12",
+"count": 9
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2026-04",
+"count": 3
+},
+{
+"area": "mohammadpur",
+"category": "murder",
+"month": "2026-08",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "other",
+"month": "2016-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "other",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "rape",
+"month": "2024-02",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "rape",
+"month": "2024-04",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "rape",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2016-08",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2017-08",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2018-02",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2018-06",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2018-08",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2020-04",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2022-02",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2023-08",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2024-03",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2024-08",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2024-10",
+"count": 5
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "robbery",
+"month": "2026-09",
+"count": 3
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2014-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2018-01",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2018-02",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2019-02",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2019-03",
+"count": 3
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2021-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2022-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2023-03",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2023-06",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2023-07",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2023-08",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2023-09",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2023-10",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2023-11",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2024-05",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2024-10",
+"count": 8
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2025-01",
+"count": 4
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2025-02",
+"count": 3
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2025-03",
+"count": 3
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2025-04",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2025-06",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2025-07",
+"count": 5
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2025-08",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2025-09",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2025-10",
+"count": 3
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2026-02",
+"count": 5
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2026-04",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2026-05",
+"count": 4
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2026-06",
+"count": 9
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2026-10",
+"count": 3
+},
+{
+"area": "mohammadpur",
+"category": "snatching",
+"month": "2026-11",
+"count": 4
+},
+{
+"area": "mohammadpur",
+"category": "theft",
+"month": "2019-01",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "theft",
+"month": "2023-03",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "theft",
+"month": "2023-05",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "theft",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "theft",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "theft",
+"month": "2026-01",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "theft",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "mohammadpur",
+"category": "theft",
+"month": "2026-10",
+"count": 2
+},
+{
+"area": "mohammadpur",
+"category": "vehicle_theft",
+"month": "2013-09",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "arson",
+"month": "2013-12",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "arson",
+"month": "2015-03",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "arson",
+"month": "2023-12",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "arson",
+"month": "2026-07",
+"count": 3
+},
+{
+"area": "motijheel",
+"category": "assault",
+"month": "2013-11",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "kidnapping",
+"month": "2024-06",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "murder",
+"month": "2016-10",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "murder",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "robbery",
+"month": "2016-01",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "robbery",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "robbery",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "robbery",
+"month": "2026-06",
+"count": 3
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2013-04",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2013-12",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2015-06",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2015-07",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2017-11",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2019-09",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2019-10",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2021-06",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2022-01",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2022-07",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2022-09",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2022-10",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2022-12",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2023-02",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2023-07",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2025-06",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2026-04",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2026-06",
+"count": 3
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "motijheel",
+"category": "snatching",
+"month": "2026-10",
+"count": 2
+},
+{
+"area": "motijheel",
+"category": "theft",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "new-market",
+"category": "assault",
+"month": "2022-04",
+"count": 9
+},
+{
+"area": "new-market",
+"category": "assault",
+"month": "2022-05",
+"count": 1
+},
+{
+"area": "new-market",
+"category": "assault",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "new-market",
+"category": "assault",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "new-market",
+"category": "snatching",
+"month": "2017-08",
+"count": 1
+},
+{
+"area": "new-market",
+"category": "snatching",
+"month": "2022-08",
+"count": 1
+},
+{
+"area": "new-market",
+"category": "theft",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "new-market",
+"category": "theft",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "arson",
+"month": "2016-09",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "arson",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "arson",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "arson",
+"month": "2026-11",
+"count": 9
+},
+{
+"area": "pallabi",
+"category": "assault",
+"month": "2016-10",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "assault",
+"month": "2020-07",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "assault",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "assault",
+"month": "2022-02",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "assault",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "assault",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "assault",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "assault",
+"month": "2025-09",
+"count": 2
+},
+{
+"area": "pallabi",
+"category": "assault",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "drugs",
+"month": "2023-07",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "drugs",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "kidnapping",
+"month": "2017-08",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2013-08",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2020-07",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2021-01",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2021-02",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2021-04",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2021-05",
+"count": 12
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2021-07",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2022-06",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2024-03",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2025-06",
+"count": 3
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2026-05",
+"count": 11
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2026-06",
+"count": 8
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "murder",
+"month": "2026-11",
+"count": 3
+},
+{
+"area": "pallabi",
+"category": "other",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "other",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "other",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "rape",
+"month": "2020-03",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "rape",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "rape",
+"month": "2026-07",
+"count": 2
+},
+{
+"area": "pallabi",
+"category": "rape",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "robbery",
+"month": "2025-02",
+"count": 2
+},
+{
+"area": "pallabi",
+"category": "snatching",
+"month": "2016-12",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "snatching",
+"month": "2017-01",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "snatching",
+"month": "2017-07",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "snatching",
+"month": "2017-08",
+"count": 2
+},
+{
+"area": "pallabi",
+"category": "snatching",
+"month": "2020-11",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "snatching",
+"month": "2022-06",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "snatching",
+"month": "2022-10",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "snatching",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "snatching",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "snatching",
+"month": "2025-06",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "snatching",
+"month": "2026-01",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "snatching",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "theft",
+"month": "2023-01",
+"count": 2
+},
+{
+"area": "pallabi",
+"category": "theft",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "pallabi",
+"category": "theft",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "arson",
+"month": "2016-05",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "arson",
+"month": "2018-11",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "arson",
+"month": "2023-11",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "arson",
+"month": "2023-12",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "arson",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "assault",
+"month": "2013-05",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "assault",
+"month": "2015-03",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "assault",
+"month": "2017-04",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "assault",
+"month": "2018-11",
+"count": 4
+},
+{
+"area": "paltan",
+"category": "assault",
+"month": "2019-01",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "assault",
+"month": "2021-11",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "assault",
+"month": "2023-10",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "assault",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "assault",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "assault",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "assault",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "burglary",
+"month": "2015-05",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "drugs",
+"month": "2025-06",
+"count": 2
+},
+{
+"area": "paltan",
+"category": "murder",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "other",
+"month": "2021-11",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "other",
+"month": "2022-12",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "rape",
+"month": "2019-09",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "rape",
+"month": "2019-10",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "robbery",
+"month": "2015-05",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "robbery",
+"month": "2017-11",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "robbery",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "snatching",
+"month": "2015-06",
+"count": 2
+},
+{
+"area": "paltan",
+"category": "snatching",
+"month": "2019-08",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "snatching",
+"month": "2019-10",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "snatching",
+"month": "2022-05",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "snatching",
+"month": "2022-06",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "snatching",
+"month": "2022-10",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "snatching",
+"month": "2023-09",
+"count": 2
+},
+{
+"area": "paltan",
+"category": "snatching",
+"month": "2025-01",
+"count": 3
+},
+{
+"area": "paltan",
+"category": "snatching",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "snatching",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "snatching",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "theft",
+"month": "2015-05",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "theft",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "theft",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "paltan",
+"category": "theft",
+"month": "2026-04",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "arson",
+"month": "2023-04",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "arson",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "assault",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "assault",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "assault",
+"month": "2025-04",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "assault",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "assault",
+"month": "2026-04",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "murder",
+"month": "2021-12",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "murder",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "murder",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "murder",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "robbery",
+"month": "2021-08",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "robbery",
+"month": "2023-05",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "snatching",
+"month": "2013-06",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "snatching",
+"month": "2013-07",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "snatching",
+"month": "2014-07",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "snatching",
+"month": "2018-01",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "snatching",
+"month": "2022-04",
+"count": 2
+},
+{
+"area": "ramna",
+"category": "snatching",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "ramna",
+"category": "theft",
+"month": "2025-06",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "arson",
+"month": "2021-11",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "arson",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "arson",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "arson",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "assault",
+"month": "2017-03",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "assault",
+"month": "2019-05",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "assault",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "assault",
+"month": "2025-04",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "burglary",
+"month": "2019-04",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "drugs",
+"month": "2018-10",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "kidnapping",
+"month": "2016-07",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "murder",
+"month": "2021-10",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "murder",
+"month": "2022-01",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "murder",
+"month": "2022-08",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "murder",
+"month": "2024-08",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "murder",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "murder",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "rape",
+"month": "2015-06",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "rape",
+"month": "2016-04",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "rape",
+"month": "2020-08",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "rape",
+"month": "2021-09",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "rape",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "robbery",
+"month": "2014-02",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "robbery",
+"month": "2016-11",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "robbery",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "robbery",
+"month": "2025-04",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "robbery",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2013-04",
+"count": 3
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2014-08",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2015-05",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2016-02",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2016-03",
+"count": 3
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2016-12",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2017-04",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2017-12",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2019-05",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2019-06",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "snatching",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "theft",
+"month": "2019-07",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "theft",
+"month": "2020-07",
+"count": 1
+},
+{
+"area": "rampura",
+"category": "theft",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "assault",
+"month": "2014-09",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "assault",
+"month": "2020-05",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "murder",
+"month": "2019-03",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "murder",
+"month": "2022-02",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "murder",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "murder",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "rape",
+"month": "2015-11",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "rape",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "robbery",
+"month": "2016-11",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "robbery",
+"month": "2020-01",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "snatching",
+"month": "2019-03",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "snatching",
+"month": "2024-08",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "snatching",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "snatching",
+"month": "2025-08",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "snatching",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "theft",
+"month": "2022-08",
+"count": 1
+},
+{
+"area": "sabujbagh",
+"category": "vehicle_theft",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "shah-ali",
+"category": "assault",
+"month": "2025-06",
+"count": 1
+},
+{
+"area": "shah-ali",
+"category": "assault",
+"month": "2026-05",
+"count": 3
+},
+{
+"area": "shah-ali",
+"category": "assault",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "shah-ali",
+"category": "murder",
+"month": "2017-12",
+"count": 1
+},
+{
+"area": "shah-ali",
+"category": "murder",
+"month": "2020-11",
+"count": 1
+},
+{
+"area": "shah-ali",
+"category": "murder",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "shah-ali",
+"category": "snatching",
+"month": "2016-01",
+"count": 1
+},
+{
+"area": "shah-ali",
+"category": "snatching",
+"month": "2022-11",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "arson",
+"month": "2013-03",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "arson",
+"month": "2013-11",
+"count": 2
+},
+{
+"area": "shahbagh",
+"category": "arson",
+"month": "2015-03",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "arson",
+"month": "2018-03",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "arson",
+"month": "2023-12",
+"count": 2
+},
+{
+"area": "shahbagh",
+"category": "arson",
+"month": "2024-09",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "arson",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2013-07",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2014-09",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2016-11",
+"count": 2
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2017-01",
+"count": 2
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2017-05",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2017-07",
+"count": 3
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2017-08",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2019-02",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2019-08",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2021-02",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2021-10",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2022-08",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2023-08",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2024-07",
+"count": 2
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2025-07",
+"count": 4
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2025-11",
+"count": 3
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2026-02",
+"count": 2
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2026-04",
+"count": 6
+},
+{
+"area": "shahbagh",
+"category": "assault",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "kidnapping",
+"month": "2018-12",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "kidnapping",
+"month": "2019-01",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "murder",
+"month": "2017-03",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "murder",
+"month": "2021-01",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "murder",
+"month": "2025-05",
+"count": 3
+},
+{
+"area": "shahbagh",
+"category": "murder",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "murder",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "rape",
+"month": "2018-06",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "rape",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "rape",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "robbery",
+"month": "2022-04",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "robbery",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "robbery",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "robbery",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "robbery",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "robbery",
+"month": "2026-09",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "snatching",
+"month": "2013-05",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "snatching",
+"month": "2015-05",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "snatching",
+"month": "2017-04",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "snatching",
+"month": "2017-06",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "snatching",
+"month": "2018-08",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "snatching",
+"month": "2018-09",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "snatching",
+"month": "2019-09",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "snatching",
+"month": "2021-02",
+"count": 3
+},
+{
+"area": "shahbagh",
+"category": "snatching",
+"month": "2023-05",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "snatching",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "theft",
+"month": "2019-05",
+"count": 2
+},
+{
+"area": "shahbagh",
+"category": "theft",
+"month": "2019-12",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "theft",
+"month": "2023-01",
+"count": 1
+},
+{
+"area": "shahbagh",
+"category": "theft",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "arson",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "arson",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "arson",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "assault",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "murder",
+"month": "2023-06",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "rape",
+"month": "2019-02",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "robbery",
+"month": "2017-03",
+"count": 2
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "robbery",
+"month": "2018-06",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "robbery",
+"month": "2022-01",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "snatching",
+"month": "2014-05",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "snatching",
+"month": "2017-12",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "snatching",
+"month": "2019-04",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "snatching",
+"month": "2019-10",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "snatching",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "snatching",
+"month": "2025-04",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "snatching",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "snatching",
+"month": "2025-08",
+"count": 2
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "snatching",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "sher-e-bangla-nagar",
+"category": "snatching",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "shyampur",
+"category": "arson",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "shyampur",
+"category": "assault",
+"month": "2022-09",
+"count": 1
+},
+{
+"area": "shyampur",
+"category": "murder",
+"month": "2016-09",
+"count": 1
+},
+{
+"area": "shyampur",
+"category": "murder",
+"month": "2018-11",
+"count": 1
+},
+{
+"area": "shyampur",
+"category": "murder",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "shyampur",
+"category": "murder",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "shyampur",
+"category": "robbery",
+"month": "2019-07",
+"count": 1
+},
+{
+"area": "shyampur",
+"category": "robbery",
+"month": "2021-05",
+"count": 1
+},
+{
+"area": "shyampur",
+"category": "robbery",
+"month": "2026-02",
+"count": 2
+},
+{
+"area": "shyampur",
+"category": "snatching",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "shyampur",
+"category": "snatching",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "shyampur",
+"category": "theft",
+"month": "2023-02",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "arson",
+"month": "2015-03",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "arson",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "arson",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "assault",
+"month": "2017-06",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "burglary",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "murder",
+"month": "2021-03",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "murder",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "murder",
+"month": "2024-08",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "murder",
+"month": "2024-10",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "murder",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "robbery",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "snatching",
+"month": "2018-02",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "snatching",
+"month": "2019-03",
+"count": 1
+},
+{
+"area": "sutrapur",
+"category": "snatching",
+"month": "2021-12",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "arson",
+"month": "2013-05",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "arson",
+"month": "2015-03",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "arson",
+"month": "2015-10",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "arson",
+"month": "2023-11",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "arson",
+"month": "2023-12",
+"count": 6
+},
+{
+"area": "tejgaon",
+"category": "arson",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "arson",
+"month": "2025-10",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "arson",
+"month": "2025-11",
+"count": 3
+},
+{
+"area": "tejgaon",
+"category": "arson",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "arson",
+"month": "2026-11",
+"count": 4
+},
+{
+"area": "tejgaon",
+"category": "assault",
+"month": "2013-03",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "assault",
+"month": "2013-07",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "assault",
+"month": "2013-11",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "assault",
+"month": "2021-09",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "assault",
+"month": "2024-02",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "assault",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "assault",
+"month": "2025-02",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "assault",
+"month": "2025-12",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "assault",
+"month": "2026-01",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "burglary",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "drugs",
+"month": "2017-01",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "drugs",
+"month": "2021-02",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "drugs",
+"month": "2021-06",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "kidnapping",
+"month": "2019-05",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2015-05",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2017-01",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2017-12",
+"count": 3
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2019-04",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2019-12",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2023-05",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2023-07",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2024-06",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2025-04",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2025-12",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2026-01",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "murder",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "other",
+"month": "2019-08",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "other",
+"month": "2024-09",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "other",
+"month": "2025-12",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "other",
+"month": "2026-01",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "other",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "other",
+"month": "2026-05",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "rape",
+"month": "2020-09",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "robbery",
+"month": "2015-09",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "robbery",
+"month": "2015-12",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "robbery",
+"month": "2017-12",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "robbery",
+"month": "2019-09",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "robbery",
+"month": "2021-02",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "robbery",
+"month": "2025-06",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "robbery",
+"month": "2025-07",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2013-02",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2018-08",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2019-05",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2020-06",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2021-06",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2021-10",
+"count": 3
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2022-03",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2023-01",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2023-02",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2023-07",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2023-12",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2024-01",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2024-06",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2025-01",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2025-04",
+"count": 3
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2025-06",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2025-08",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2025-11",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2026-06",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "snatching",
+"month": "2026-09",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "theft",
+"month": "2020-01",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "theft",
+"month": "2020-09",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "theft",
+"month": "2022-04",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "theft",
+"month": "2022-11",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "theft",
+"month": "2024-03",
+"count": 2
+},
+{
+"area": "tejgaon",
+"category": "theft",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "tejgaon",
+"category": "vehicle_theft",
+"month": "2016-08",
+"count": 1
+},
+{
+"area": "turag",
+"category": "arson",
+"month": "2024-12",
+"count": 1
+},
+{
+"area": "turag",
+"category": "arson",
+"month": "2025-11",
+"count": 1
+},
+{
+"area": "turag",
+"category": "assault",
+"month": "2023-03",
+"count": 1
+},
+{
+"area": "turag",
+"category": "assault",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "turag",
+"category": "drugs",
+"month": "2017-01",
+"count": 1
+},
+{
+"area": "turag",
+"category": "murder",
+"month": "2016-10",
+"count": 1
+},
+{
+"area": "turag",
+"category": "murder",
+"month": "2016-11",
+"count": 1
+},
+{
+"area": "turag",
+"category": "murder",
+"month": "2017-07",
+"count": 1
+},
+{
+"area": "turag",
+"category": "murder",
+"month": "2019-06",
+"count": 1
+},
+{
+"area": "turag",
+"category": "murder",
+"month": "2022-01",
+"count": 1
+},
+{
+"area": "turag",
+"category": "murder",
+"month": "2022-07",
+"count": 1
+},
+{
+"area": "turag",
+"category": "murder",
+"month": "2024-04",
+"count": 1
+},
+{
+"area": "turag",
+"category": "murder",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "turag",
+"category": "murder",
+"month": "2026-10",
+"count": 2
+},
+{
+"area": "turag",
+"category": "robbery",
+"month": "2014-10",
+"count": 1
+},
+{
+"area": "turag",
+"category": "robbery",
+"month": "2018-12",
+"count": 1
+},
+{
+"area": "turag",
+"category": "robbery",
+"month": "2020-08",
+"count": 2
+},
+{
+"area": "turag",
+"category": "robbery",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "turag",
+"category": "snatching",
+"month": "2015-02",
+"count": 1
+},
+{
+"area": "turag",
+"category": "snatching",
+"month": "2015-11",
+"count": 1
+},
+{
+"area": "turag",
+"category": "snatching",
+"month": "2025-02",
+"count": 2
+},
+{
+"area": "turag",
+"category": "snatching",
+"month": "2026-03",
+"count": 1
+},
+{
+"area": "uttar-khan",
+"category": "assault",
+"month": "2026-08",
+"count": 2
+},
+{
+"area": "uttar-khan",
+"category": "murder",
+"month": "2016-04",
+"count": 1
+},
+{
+"area": "uttar-khan",
+"category": "murder",
+"month": "2019-05",
+"count": 1
+},
+{
+"area": "uttar-khan",
+"category": "murder",
+"month": "2019-06",
+"count": 1
+},
+{
+"area": "uttar-khan",
+"category": "murder",
+"month": "2020-03",
+"count": 1
+},
+{
+"area": "uttar-khan",
+"category": "murder",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "uttar-khan",
+"category": "other",
+"month": "2022-02",
+"count": 1
+},
+{
+"area": "uttar-khan",
+"category": "rape",
+"month": "2017-12",
+"count": 1
+},
+{
+"area": "uttar-khan",
+"category": "robbery",
+"month": "2022-04",
+"count": 1
+},
+{
+"area": "uttar-khan",
+"category": "snatching",
+"month": "2019-06",
+"count": 2
+},
+{
+"area": "uttar-khan",
+"category": "theft",
+"month": "2024-12",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "arson",
+"month": "2013-11",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "arson",
+"month": "2017-03",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "arson",
+"month": "2017-04",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "arson",
+"month": "2020-11",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "arson",
+"month": "2023-11",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "arson",
+"month": "2023-12",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "arson",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "assault",
+"month": "2020-08",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "assault",
+"month": "2020-10",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "assault",
+"month": "2021-05",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "assault",
+"month": "2022-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "assault",
+"month": "2023-07",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "assault",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "assault",
+"month": "2024-08",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "assault",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "assault",
+"month": "2025-02",
+"count": 3
+},
+{
+"area": "uttara",
+"category": "assault",
+"month": "2025-12",
+"count": 3
+},
+{
+"area": "uttara",
+"category": "assault",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "assault",
+"month": "2026-10",
+"count": 3
+},
+{
+"area": "uttara",
+"category": "burglary",
+"month": "2025-08",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "burglary",
+"month": "2026-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "drugs",
+"month": "2018-05",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "drugs",
+"month": "2019-09",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "drugs",
+"month": "2021-06",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "drugs",
+"month": "2026-08",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "kidnapping",
+"month": "2017-04",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "kidnapping",
+"month": "2018-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "kidnapping",
+"month": "2021-04",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "kidnapping",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "kidnapping",
+"month": "2026-01",
+"count": 3
+},
+{
+"area": "uttara",
+"category": "murder",
+"month": "2016-06",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "murder",
+"month": "2017-04",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "murder",
+"month": "2017-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "murder",
+"month": "2021-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "murder",
+"month": "2022-03",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "murder",
+"month": "2023-08",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "murder",
+"month": "2024-06",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "murder",
+"month": "2024-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "murder",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "murder",
+"month": "2025-03",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "murder",
+"month": "2026-01",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "murder",
+"month": "2026-11",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "other",
+"month": "2016-01",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "other",
+"month": "2017-02",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "other",
+"month": "2021-01",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "other",
+"month": "2023-09",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "other",
+"month": "2025-09",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "rape",
+"month": "2017-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "rape",
+"month": "2021-12",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "rape",
+"month": "2022-12",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "robbery",
+"month": "2019-04",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "robbery",
+"month": "2022-06",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "robbery",
+"month": "2023-03",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "robbery",
+"month": "2025-05",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "robbery",
+"month": "2025-06",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "robbery",
+"month": "2025-10",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "robbery",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "robbery",
+"month": "2026-08",
+"count": 8
+},
+{
+"area": "uttara",
+"category": "robbery",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2013-03",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2013-09",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2015-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2017-04",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2017-06",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2017-10",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2017-12",
+"count": 3
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2018-02",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2018-04",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2020-09",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2020-12",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2022-02",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2022-06",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2022-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2022-08",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2022-10",
+"count": 3
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2023-03",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2023-04",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2023-09",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2024-05",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2024-10",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2024-11",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2025-01",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2025-02",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2025-06",
+"count": 4
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2025-11",
+"count": 2
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2026-03",
+"count": 3
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2026-08",
+"count": 3
+},
+{
+"area": "uttara",
+"category": "snatching",
+"month": "2026-10",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "theft",
+"month": "2017-10",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "theft",
+"month": "2020-01",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "theft",
+"month": "2022-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "theft",
+"month": "2022-08",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "theft",
+"month": "2022-09",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "theft",
+"month": "2024-01",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "theft",
+"month": "2026-02",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "vehicle_theft",
+"month": "2017-07",
+"count": 1
+},
+{
+"area": "uttara",
+"category": "vehicle_theft",
+"month": "2024-06",
+"count": 1
+}
+]
+}

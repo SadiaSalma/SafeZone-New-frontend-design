@@ -55,10 +55,10 @@ def ids(db, area_code, category_key):
     return str(db.areas.find_one({"code": area_code})["_id"]), str(db.crime_categories.find_one({"key": category_key})["_id"])
 
 
-def test_the_nine_starting_categories(db):
+def test_the_thirteen_starting_categories(db):  # 9 from the design doc + 4 for the news dataset
     cats = person(db, "admin").get("/api/v1/admin/crime-categories").json()["categories"]
     assert [c["key"] for c in cats][:4] == ["murder", "rape", "kidnapping", "robbery"]
-    assert {c["key"]: c["weight"] for c in cats}["snatching"] == 4 and len(cats) == 9
+    assert {c["key"]: c["weight"] for c in cats}["snatching"] == 4 and len(cats) == 13
     assert seed_categories(db) == 0  # running again adds nothing
 
 
@@ -74,7 +74,7 @@ def test_change_and_add_categories(db):
     assert changed.status_code == 200 and changed.json()["weight"] == 1.5
     added = admin.post("/api/v1/admin/crime-categories", headers=SAFE,
                        json={"key": "fraud", "name_en": "Fraud", "name_bn": "প্রতারণা", "weight": 2})
-    assert added.status_code == 201 and added.json()["order"] == 9
+    assert added.status_code == 201 and added.json()["order"] == 13
     again = admin.post("/api/v1/admin/crime-categories", headers=SAFE, json={"key": "fraud", "name_en": "Fraud 2", "weight": 2})
     assert again.status_code == 409
     assert admin.post("/api/v1/admin/crime-categories", headers=SAFE, json={"key": "Bad Key!", "name_en": "x x", "weight": 1}).status_code == 422
@@ -92,7 +92,7 @@ def test_enter_figures_with_a_source(db):
     assert admin.put("/api/v1/admin/crime-stats", headers=SAFE, json=body).json() == {"saved": 2, "removed": 0}
 
     table = admin.get("/api/v1/admin/crime-stats", params={"month": "2026-10", "level": "thana"}).json()
-    assert len(table["rows"]) == 41 and len(table["categories"]) == 9
+    assert len(table["rows"]) == 41 and len(table["categories"]) == 13
     row = next(r for r in table["rows"] if r["code"] == "ramna")
     assert row["cells"] == {robbery: 4, snatching: 11}
     assert table["sources"] == ["DMP crime statistics, October 2026"]

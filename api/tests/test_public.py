@@ -18,6 +18,7 @@ from app.modules.reports.service import seed_gd_formats
 from app.modules.simulator.network import build_network
 from app.security import hash_nid, hash_password
 from app.setup_db import apply_schema
+from helpers import admin_sends_alert  # a verifier verifies, an admin sends (8 Dec 2026)
 
 pytestmark = pytest.mark.skipif(
     not database_status()["ok"],
@@ -75,6 +76,7 @@ def report(db, theft_type="phone_snatching", hours_ago=2, approve=True, spot=(23
         staff = account(db, "verifier")
         staff.post(f"/api/v1/review/{report_id}/claim", headers=SAFE)
         assert staff.post(f"/api/v1/review/{report_id}/approve", json={}, headers=SAFE).status_code == 200
+        admin_sends_alert(report_id)
         sender.run_once()
     return report_id
 

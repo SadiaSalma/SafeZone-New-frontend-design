@@ -1,0 +1,150 @@
+{
+ "model_type": "M5c",
+ "classes": [
+  "Arson / explosives",
+  "Assault",
+  "Drugs / smuggling",
+  "Murder",
+  "Other crimes",
+  "Rape / sexual violence",
+  "Robbery / dacoity",
+  "Snatching / mugging",
+  "Theft"
+ ],
+ "reports": 938,
+ "years": [
+  2013,
+  2026
+ ],
+ "area_reports": {
+  "adabor": 9,
+  "badda": 24,
+  "bangshal": 5,
+  "biman-bandar": 26,
+  "cantonment": 2,
+  "chak-bazar": 4,
+  "dakshinkhan": 6,
+  "darus-salam": 1,
+  "demra": 12,
+  "dhanmondi": 45,
+  "gendaria": 5,
+  "gulshan": 71,
+  "hazaribagh": 15,
+  "jatrabari": 69,
+  "kadamtali": 6,
+  "kafrul": 6,
+  "kalabagan": 6,
+  "kamrangir-char": 19,
+  "khilgaon": 23,
+  "khilkhet": 15,
+  "kotwali": 1,
+  "lalbagh": 5,
+  "mirpur": 84,
+  "mohammadpur": 74,
+  "motijheel": 13,
+  "new-market": 5,
+  "pallabi": 31,
+  "paltan": 11,
+  "ramna": 4,
+  "rampura": 18,
+  "sabujbagh": 3,
+  "shah-ali": 2,
+  "shahbagh": 30,
+  "sher-e-bangla-nagar": 7,
+  "shyampur": 3,
+  "sutrapur": 4,
+  "tejgaon": 36,
+  "turag": 7,
+  "unknown": 184,
+  "uttar-khan": 4,
+  "uttara": 43
+ },
+ "kind": "sklearn-joblib",
+ "areas": [
+  "adabor",
+  "badda",
+  "bangshal",
+  "biman-bandar",
+  "cantonment",
+  "chak-bazar",
+  "dakshinkhan",
+  "darus-salam",
+  "demra",
+  "dhanmondi",
+  "gendaria",
+  "gulshan",
+  "hazaribagh",
+  "jatrabari",
+  "kadamtali",
+  "kafrul",
+  "kalabagan",
+  "kamrangir-char",
+  "khilgaon",
+  "khilkhet",
+  "kotwali",
+  "lalbagh",
+  "mirpur",
+  "mohammadpur",
+  "motijheel",
+  "new-market",
+  "pallabi",
+  "paltan",
+  "ramna",
+  "rampura",
+  "sabujbagh",
+  "shah-ali",
+  "shahbagh",
+  "sher-e-bangla-nagar",
+  "shyampur",
+  "sutrapur",
+  "tejgaon",
+  "turag",
+  "unknown",
+  "uttar-khan",
+  "uttara"
+ ],
+ "ordinal": true,
+ "source": "REAL",
+ "period_config": {
+  "location": {
+   "lat": 23.8103,
+   "lon": 90.4125,
+   "utc_offset_hours": 6
+  },
+  "twilight_angle_deg": 18,
+  "periods": [
+   {
+    "name": "Late Night",
+    "start": "00:00",
+    "end": "fajr"
+   },
+   {
+    "name": "Early Morning",
+    "start": "fajr",
+    "end": "07:30"
+   },
+   {
+    "name": "Morning",
+    "start": "07:30",
+    "end": "12:00"
+   },
+   {
+    "name": "Afternoon",
+    "start": "12:00",
+    "end": "maghrib"
+   },
+   {
+    "name": "Evening",
+    "start": "maghrib",
+    "end": "isha"
+   },
+   {
+    "name": "After Isha",
+    "start": "isha",
+    "end": "24:00"
+   }
+  ]
+ },
+ "winner": "M5c Gradient Boosting + calibration",
+ "source_label": "Based on real reported times (news articles, 2013-2026)"
+}

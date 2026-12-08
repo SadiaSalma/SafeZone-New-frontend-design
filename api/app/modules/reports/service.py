@@ -25,7 +25,7 @@ from app.audit import write_audit
 from app.config import settings
 from app.db import client, get_db
 from app.errors import AppError
-from app.modules.areas.service import find_area_ids, public_area
+from app.modules.areas.service import find_area_ids, prefer_named_area, public_area
 from app.modules.ocr import service as ocr_service
 from app.modules.reports.checks import VICTIM_TIPS, refresh_checks, run_checks
 from app.modules.reports.photos import photos_of
@@ -130,6 +130,7 @@ def build_report(user: dict, data: ReportIn, now: datetime) -> dict:
 
     if problems:
         raise AppError(422, "invalid_input", "Some details need fixing.", problems)
+    place = prefer_named_area(place, data.landmark, data.description)  # "Uttara sector 6" beats a pin dropped in Turag
 
     report = {
         "user_id": user["_id"],

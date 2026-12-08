@@ -16,6 +16,7 @@ from app.modules.reports.service import seed_gd_formats
 from app.modules.simulator.network import build_network
 from app.security import hash_nid, hash_password
 from app.setup_db import apply_schema
+from helpers import admin_sends_alert  # a verifier verifies, an admin sends (8 Dec 2026)
 
 pytestmark = pytest.mark.skipif(
     not database_status()["ok"],
@@ -69,6 +70,7 @@ def approved_report(db, number="1234") -> tuple[TestClient, str]:
         "gd": {"type": "GD", "number": number, "date": theft.date().isoformat(), "police_station": "ramna-model-ps"}}).json()["id"]
     staff.post(f"/api/v1/review/{report_id}/claim", headers=SAFE)
     assert staff.post(f"/api/v1/review/{report_id}/approve", json={}, headers=SAFE).status_code == 200
+    admin_sends_alert(report_id)
     return victim, report_id
 
 
@@ -153,6 +155,7 @@ def test_failures_are_retried_then_marked_failed_and_an_admin_can_resend(db, mon
 def test_staff_alert_list(db):
     _, report_id = approved_report(db, "5001")
     sender.run_once()
-    listed = account(db, "verifier").get("/api/v1/admin/alerts").json()["alerts"]
+    assert account(db, "verifier").get("/api/v1/admin/alerts").status_code == 403  # verifiers only review
+    listed = account(db, "admin").get("/api/v1/admin/alerts").json()["alerts"]
     assert listed[0]["report_id"] == report_id and listed[0]["status"] == "sent" and listed[0]["phones"] > 0
     assert account(db).get("/api/v1/admin/alerts").status_code == 403  # victims can't

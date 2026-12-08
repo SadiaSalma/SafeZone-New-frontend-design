@@ -14,14 +14,17 @@ from fastapi.responses import HTMLResponse
 from app.config import settings
 from app.db import database_status
 from app.errors import register_error_handlers
-from app.jobs import alert_worker
+from app.jobs import alert_worker, news_worker
 from app.modules.alerts.routes import router as alerts_router
 from app.modules.areas.routes import router as areas_router
 from app.modules.auth.routes import router as auth_router
+from app.modules.chat.routes import router as chat_router
+from app.modules.crime_mix.routes import router as crime_mix_router
 from app.modules.admin.routes import router as admin_router
 from app.modules.crime.public_routes import router as crime_public_router
 from app.modules.crime.routes import router as crime_admin_router
 from app.modules.ocr.routes import router as ocr_router
+from app.modules.news.routes import admin as news_admin, public as news_public
 from app.modules.public.routes import router as public_router
 from app.modules.push.routes import router as push_router
 from app.modules.reports.routes import router as reports_router
@@ -35,8 +38,11 @@ async def lifespan(app: FastAPI):
     """Runs when the server starts (before `yield`) and when it stops (after)."""
     if settings.background_jobs:
         alert_worker.start()  # Task 22: sends approved alerts
+        if settings.news_feeds:
+            news_worker.start()  # "From the news": reads the newspapers' RSS feeds once an hour
     yield
     alert_worker.stop()
+    news_worker.stop()
 
 
 # Create the web application. The title and version appear on the /docs page.
@@ -60,6 +66,10 @@ app.add_middleware(
 
 # Feature modules: each adds its own web addresses
 app.include_router(auth_router)  # /api/v1/auth/... (sign up, codes, log in)
+app.include_router(chat_router)  # /api/v1/chat (AI help chatbot, Google Gemini)
+app.include_router(crime_mix_router)  # /api/v1/public/crime-mix (crime-type model trained in Colab)
+app.include_router(news_public)  # /api/v1/public/news ("From the news")
+app.include_router(news_admin)  # /api/v1/admin/news
 app.include_router(users_router)  # /api/v1/me
 app.include_router(areas_router)  # /api/v1/areas, /api/v1/police-stations (Task 12)
 app.include_router(reports_router)  # /api/v1/reports, /api/v1/me/reports (Task 14)

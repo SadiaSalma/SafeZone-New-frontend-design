@@ -147,7 +147,7 @@ def test_same_phone_cannot_sign_up_twice(db):
 def test_demo_screen_shows_the_code_on_the_website(db, capsys, monkeypatch):
     monkeypatch.setattr(settings, "otp_channel", "demo_screen")
     body = sign_up(phone="01855555555").json()
-    assert re.fullmatch(r"\d{6}", body["demo_code"])  # the website shows it in a "Demo SMS" box
+    assert re.fullmatch(r"\d{6}", body["demo_code"])  # the website shows it in a "SMS code" box
     assert f"code: {body['demo_code']}" in capsys.readouterr().out  # and the backend window too
     assert body["channel"] == "demo_screen"
 
@@ -168,6 +168,27 @@ def test_real_sms_needs_the_sms_settings(db, monkeypatch):
     response = sign_up(phone="01877777777")
     assert response.status_code == 500
     assert response.json()["error"]["code"] == "sms_not_configured"
+
+
+@needs_database
+def test_sign_up_code_goes_out_through_textbee(db, monkeypatch):
+    import io
+    import json
+    import urllib.request
+
+    sent = []
+    monkeypatch.setattr(settings, "otp_channel", "textbee")
+    monkeypatch.setattr(settings, "textbee_api_key", "test-key-123")
+    monkeypatch.setattr(urllib.request, "urlopen", lambda request, timeout=None: sent.append(request) or io.BytesIO(b"{}"))
+
+    response = sign_up(phone="01888888888")
+    assert response.status_code == 201
+    assert response.json()["demo_code"] is None  # a real SMS: the code is never shown on the website
+    body = json.loads(sent[0].data)
+    assert body["recipients"] == ["+8801888888888"]
+    code = re.search(r"code: (\d{6})", body["message"]).group(1)
+    saved = db.otp_codes.find_one({"target": "+8801888888888", "purpose": "register"})
+    assert saved["channel"] == "textbee" and code_matches(code, "+8801888888888", "register", saved["code_hash"])
 
 
 @needs_database

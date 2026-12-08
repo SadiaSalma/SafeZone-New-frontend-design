@@ -1,11 +1,11 @@
 """
 privacy.py (alerts) - Task 20: the privacy filter for alert texts (FR-16, Design Revisions R8).
 
-An alert goes to EVERY phone near the theft, so it must never contain:
+An alert goes to EVERY phone near the theft. It SHOULD say exactly where it happened ("Sector 6, Road 6,
+House 12" is allowed since 8 Dec 2026, so people know which street to avoid), but it must never contain:
   - phone numbers           (01712345678, +880 1712-345678, also written in Bangla digits)
   - email addresses
   - GD / FIR numbers        (they could identify the victim)
-  - house / flat / road numbers ("House 12", "Flat 3B", "বাড়ি ১২")
   - the victim's name
   - blaming words about groups of people (alerts warn about places and times, never about kinds of people)
 
@@ -30,9 +30,6 @@ PATTERNS = [
     ("email", re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"), "Email addresses are not allowed."),
     ("gd_number", re.compile(r"\b(?:GD|G\.D\.|FIR|case)\s*(?:no\.?|number|#)?\s*[:#-]?\s*\d+|জিডি\s*(?:নং|নম্বর)?\s*[:#-]?\s*\d+|এফআইআর\s*\d+",
                              re.IGNORECASE), "GD or FIR numbers are not allowed."),
-    ("house_number", re.compile(r"\b(?:house|holding|flat|apartment|apt|road|plot|block|building)\s*(?:no\.?|number|#)?\s*[:#-]?\s*\d+\w?"
-                                r"|#\s*\d+|(?:বাড়ি|বাসা|ফ্ল্যাট|রোড|হোল্ডিং)\s*(?:নং|নম্বর)?\s*[:#-]?\s*\d+", re.IGNORECASE),
-     "House, flat or road numbers are not allowed."),
 ]
 
 

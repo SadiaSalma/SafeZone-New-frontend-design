@@ -11,6 +11,7 @@ import sys
 
 from app.config import settings
 from app.db import database_status, get_db
+from app.modules.crime import news_figures
 from app.modules.crime.admin import seed_categories
 from app.modules.reports.service import seed_gd_formats
 from app.setup_db import apply_schema
@@ -29,6 +30,7 @@ def main() -> None:
     print(f"  indexes checked:     {summary['indexes']}")
     print(f"  GD formats added:    {seed_gd_formats(db)}")
     print(f"  crime categories:    {seed_categories(db)} added")
+    print(f"  news crime figures:  {news_figures.load(db).get('loaded', 0)} loaded (data/news_crime_figures.json)")
     print("Done. Open MongoDB Compass at mongodb://127.0.0.1:27018/?directConnection=true to look inside.")
 
 

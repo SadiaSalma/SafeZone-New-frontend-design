@@ -1,0 +1,219 @@
+{
+ "created": "2026-12-05T04:41+06:00",
+ "scikit_learn": "1.9.1",
+ "data_file": "SafeZone_Dhaka_crimes_MERGED_real_and_synthetic_time.csv",
+ "period_config": {
+  "location": {
+   "lat": 23.8103,
+   "lon": 90.4125,
+   "utc_offset_hours": 6
+  },
+  "twilight_angle_deg": 18,
+  "periods": [
+   {
+    "name": "Late Night",
+    "start": "00:00",
+    "end": "fajr"
+   },
+   {
+    "name": "Early Morning",
+    "start": "fajr",
+    "end": "07:30"
+   },
+   {
+    "name": "Morning",
+    "start": "07:30",
+    "end": "12:00"
+   },
+   {
+    "name": "Afternoon",
+    "start": "12:00",
+    "end": "maghrib"
+   },
+   {
+    "name": "Evening",
+    "start": "maghrib",
+    "end": "isha"
+   },
+   {
+    "name": "After Isha",
+    "start": "isha",
+    "end": "24:00"
+   }
+  ]
+ },
+ "min_rows_per_category": 15,
+ "meaning": "Estimated crime-category distribution: of crimes reported in Dhaka news for similar places and times, the share of each kind. NOT the probability that a crime will occur.",
+ "models": {
+  "REAL": {
+   "winner": "M5c Gradient Boosting + calibration",
+   "categories": [
+    "Arson / explosives",
+    "Assault",
+    "Drugs / smuggling",
+    "Murder",
+    "Other crimes",
+    "Rape / sexual violence",
+    "Robbery / dacoity",
+    "Snatching / mugging",
+    "Theft"
+   ],
+   "joined_into_other": [
+    "Burglary",
+    "Vehicle theft"
+   ],
+   "rows": 938,
+   "train_rows_2013_2023": 513,
+   "test_rows_2024_2026": 425,
+   "test_scores": {
+    "M0 Baseline (city mix)": {
+     "log_loss": 2.0051,
+     "brier": 0.8562,
+     "top1": 0.2071,
+     "top3": 0.6188,
+     "ece": 0.1148
+    },
+    "M1 Area statistics (alpha=50)": {
+     "log_loss": 1.9937,
+     "brier": 0.8523,
+     "top1": 0.2212,
+     "top3": 0.6047,
+     "ece": 0.1002
+    },
+    "M2 Area x period (alpha=50, beta=0.75)": {
+     "log_loss": 1.9935,
+     "brier": 0.8494,
+     "top1": 0.2447,
+     "top3": 0.6047,
+     "ece": 0.0917
+    },
+    "M3 Logistic Regression (C=1.0)": {
+     "log_loss": 1.9838,
+     "brier": 0.8511,
+     "top1": 0.2847,
+     "top3": 0.6635,
+     "ece": 0.1461
+    },
+    "M4 Random Forest (leaf=5)": {
+     "log_loss": 1.9313,
+     "brier": 0.8303,
+     "top1": 0.2565,
+     "top3": 0.6894,
+     "ece": 0.1012
+    },
+    "M4c Random Forest + calibration": {
+     "log_loss": 1.9099,
+     "brier": 0.8378,
+     "top1": 0.2424,
+     "top3": 0.6753,
+     "ece": 0.1275
+    },
+    "M5 Gradient Boosting (lr=0.03)": {
+     "log_loss": 2.7225,
+     "brier": 0.9979,
+     "top1": 0.2329,
+     "top3": 0.6635,
+     "ece": 0.3427
+    },
+    "M5c Gradient Boosting + calibration": {
+     "log_loss": 1.908,
+     "brier": 0.8338,
+     "top1": 0.2494,
+     "top3": 0.6729,
+     "ece": 0.0945
+    }
+   },
+   "settings": {
+    "alpha": 50,
+    "alpha_period": 20,
+    "beta": 0.75,
+    "C": 1.0
+   }
+  },
+  "MIXED": {
+   "winner": "M4 Random Forest (leaf=5)",
+   "categories": [
+    "Arson / explosives",
+    "Assault",
+    "Burglary",
+    "Drugs / smuggling",
+    "Murder",
+    "Other crimes",
+    "Rape / sexual violence",
+    "Robbery / dacoity",
+    "Snatching / mugging",
+    "Theft"
+   ],
+   "joined_into_other": [
+    "Vehicle theft"
+   ],
+   "rows": 2377,
+   "train_rows_2013_2023": 1501,
+   "test_rows_2024_2026": 876,
+   "test_scores": {
+    "M0 Baseline (city mix)": {
+     "log_loss": 2.0665,
+     "brier": 0.8573,
+     "top1": 0.2055,
+     "top3": 0.6267,
+     "ece": 0.0738
+    },
+    "M1 Area statistics (alpha=20)": {
+     "log_loss": 2.0473,
+     "brier": 0.8505,
+     "top1": 0.2854,
+     "top3": 0.5788,
+     "ece": 0.0425
+    },
+    "M2 Area x period (alpha=20, beta=0.75)": {
+     "log_loss": 2.0325,
+     "brier": 0.8471,
+     "top1": 0.2785,
+     "top3": 0.6142,
+     "ece": 0.0513
+    },
+    "M3 Logistic Regression (C=0.3)": {
+     "log_loss": 1.9498,
+     "brier": 0.8325,
+     "top1": 0.3002,
+     "top3": 0.6632,
+     "ece": 0.0745
+    },
+    "M4 Random Forest (leaf=5)": {
+     "log_loss": 1.9376,
+     "brier": 0.8281,
+     "top1": 0.2728,
+     "top3": 0.6598,
+     "ece": 0.0656
+    },
+    "M4c Random Forest + calibration": {
+     "log_loss": 1.9407,
+     "brier": 0.8289,
+     "top1": 0.2751,
+     "top3": 0.6553,
+     "ece": 0.0792
+    },
+    "M5 Gradient Boosting (lr=0.03)": {
+     "log_loss": 2.6804,
+     "brier": 0.9865,
+     "top1": 0.2523,
+     "top3": 0.613,
+     "ece": 0.3234
+    },
+    "M5c Gradient Boosting + calibration": {
+     "log_loss": 1.9518,
+     "brier": 0.8266,
+     "top1": 0.266,
+     "top3": 0.6393,
+     "ece": 0.0561
+    }
+   },
+   "settings": {
+    "alpha": 20,
+    "alpha_period": 50,
+    "beta": 0.75,
+    "C": 0.3
+   }
+  }
+ }
+}

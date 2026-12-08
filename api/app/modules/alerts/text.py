@@ -1,15 +1,16 @@
 """
 text.py (alerts) - Task 20: writing the alert from a FIXED template (FR-16).
 
-Only approved facts go in: what kind of theft, the area (thana · ward), roughly when
-(rounded to the hour, Dhaka time) and one piece of safety advice for that kind of theft.
-Never the exact place, the victim, the GD or the stolen items' details.
+What goes in: what kind of theft, WHERE (the place the victim wrote in the report - "Sector 6, Road 6" -
+plus the thana and ward), WHEN (the exact time, Dhaka time) and one piece of safety advice for that kind of theft.
+Never the victim, the GD or the stolen items' details (privacy.py still checks for those).
 
-Example:
-  EN: "SafeZone alert: Phone snatching near Gulshan (Ward 19) around 9 PM today.
+Example (the report's landmark was "Sector 6, Road 6"):
+  EN: "SafeZone alert: Phone snatching at Sector 6, Road 6, Uttara (Ward 1) today at 11:20 PM.
        Keep your phone out of sight near the road. Verified with a police GD."
-  BN: "সেফজোন সতর্কবার্তা: আজ রাত ৯টার দিকে গুলশান (ওয়ার্ড ১৯) এলাকায় ফোন ছিনতাইয়ের ঘটনা ঘটেছে।
+  BN: "সেফজোন সতর্কবার্তা: আজ রাত ১১টা ২০ মিনিটে উত্তরা (ওয়ার্ড ১) এলাকায় (Sector 6, Road 6) ফোন ছিনতাইয়ের ঘটনা ঘটেছে।
        রাস্তার পাশে ফোন হাতে রাখবেন না। পুলিশের জিডি দিয়ে যাচাই করা।"
+  Without a landmark: "... Phone snatching near Uttara (Ward 1) today at 11:20 PM. ..."
 """
 from datetime import datetime, timedelta, timezone
 
@@ -41,14 +42,22 @@ ADVICE = {  # (English, Bangla) - one short tip per theft type
 }
 
 
-def _hour_words(when: datetime) -> tuple[str, str]:
-    """'9 PM' / 'রাত ৯টা' - the hour in Dhaka time."""
+def _time_words(when: datetime) -> tuple[str, str]:
+    """'11:20 PM' / 'রাত ১১টা ২০ মিনিটে' ('11 PM' / 'রাত ১১টায়' on the hour) - the exact time in Dhaka time."""
     local = when.astimezone(DHAKA)
     hour12 = local.hour % 12 or 12
-    en = f"{hour12} {'AM' if local.hour < 12 else 'PM'}"
+    ampm = "AM" if local.hour < 12 else "PM"
+    en = f"{hour12}:{local.minute:02d} {ampm}" if local.minute else f"{hour12} {ampm}"
     part = ("ভোর" if 4 <= local.hour < 6 else "সকাল" if local.hour < 12 else "দুপুর" if local.hour < 15
             else "বিকেল" if local.hour < 18 else "সন্ধ্যা" if local.hour < 20 else "রাত") if local.hour >= 4 else "রাত"
-    return en, f"{part} {str(hour12).translate(BN_DIGITS)}টা"
+    hour_bn = str(hour12).translate(BN_DIGITS)
+    bn = f"{part} {hour_bn}টা {str(local.minute).translate(BN_DIGITS)} মিনিটে" if local.minute else f"{part} {hour_bn}টায়"
+    return en, bn
+
+
+def _landmark(report: dict) -> str:
+    """The place the victim wrote in the report ("Sector 6, Road 6"), tidied: no end full stop, at most 120 letters."""
+    return " ".join((report.get("landmark") or "").split()).rstrip(".,;:- ")[:120]
 
 
 def _day_words(when: datetime, now: datetime) -> tuple[str, str]:
@@ -67,13 +76,20 @@ def template(report: dict, now: datetime | None = None) -> dict:
     thana = db.areas.find_one({"_id": report.get("thana_id")}, {"name_en": 1, "name_bn": 1}) or {}
     ward = db.areas.find_one({"_id": report.get("ward_id")}, {"name_en": 1, "name_bn": 1}) or {}
     theft_en = THEFT_LABELS[report["theft_type"]][0]
-    hour_en, hour_bn = _hour_words(report["occurred_at"])
+    time_en, time_bn = _time_words(report["occurred_at"])
     day_en, day_bn = _day_words(report["occurred_at"], now)
     tip_en, tip_bn = ADVICE[report["theft_type"]]
 
-    place_en = thana.get("name_en", "Dhaka") + (f" ({ward['name_en']})" if ward else "")
-    place_bn = (thana.get("name_bn") or thana.get("name_en", "ঢাকা")) + (f" ({ward.get('name_bn') or ward['name_en']})" if ward else "")
+    area_en = thana.get("name_en", "Dhaka") + (f" ({ward['name_en']})" if ward else "")
+    area_bn = (thana.get("name_bn") or thana.get("name_en", "ঢাকা")) + (f" ({ward.get('name_bn') or ward['name_en']})" if ward else "")
+    landmark = _landmark(report)
+    if not landmark:
+        where_en, where_bn = f"near {area_en}", f"{area_bn} এলাকায়"
+    elif landmark.lower().startswith(("near ", "at ", "in ", "on ", "beside ", "opposite ", "behind ", "inside ")):
+        where_en, where_bn = f"{landmark}, {area_en}", f"{area_bn} এলাকায় ({landmark})"
+    else:
+        where_en, where_bn = f"at {landmark}, {area_en}", f"{area_bn} এলাকায় ({landmark})"
     return {
-        "text_en": f"SafeZone alert: {theft_en} near {place_en} around {hour_en} {day_en}. {tip_en} Verified with a police GD.",
-        "text_bn": f"সেফজোন সতর্কবার্তা: {day_bn} {hour_bn}র দিকে {place_bn} এলাকায় {EVENT_BN[report['theft_type']]}। {tip_bn} পুলিশের জিডি দিয়ে যাচাই করা।",
+        "text_en": f"SafeZone alert: {theft_en} {where_en} {day_en} at {time_en}. {tip_en} Verified with a police GD.",
+        "text_bn": f"সেফজোন সতর্কবার্তা: {day_bn} {time_bn} {where_bn} {EVENT_BN[report['theft_type']]}। {tip_bn} পুলিশের জিডি দিয়ে যাচাই করা।",
     }

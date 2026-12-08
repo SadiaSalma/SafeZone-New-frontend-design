@@ -1,8 +1,9 @@
 """
-routes.py (alerts) - Task 22: the list of alerts for staff, and "send again" for admins.
+routes.py (alerts) - Task 22: the list of sent alerts and "send again" (admins only; verifiers only review reports).
 
   GET  /api/v1/admin/alerts               newest alerts first, with their status and how many phones they reached
   POST /api/v1/admin/alerts/{id}/resend   a FAILED alert goes back in the queue (admin only)
+  POST /api/v1/admin/alerts/sms-test      one test SMS to the test numbers in .env (admin only)
 """
 from bson import ObjectId
 from bson.errors import InvalidId
@@ -13,11 +14,11 @@ from app.db import get_db
 from app.deps import require_roles
 from app.errors import AppError
 from app.jobs import wake_alert_worker
+from app.modules.alerts.sms import send_test_sms
 from app.modules.areas.service import public_area
 from app.modules.reports.schemas import THEFT_LABELS
 
 router = APIRouter(prefix="/api/v1/admin/alerts", tags=["Alerts (staff)"])
-staff = require_roles("verifier", "admin")
 admin = require_roles("admin")
 
 
@@ -39,6 +40,8 @@ def public_alert(alert: dict) -> dict:
         "towers": alert.get("towers", 0),
         "phones": alert.get("phones", 0),
         "push_sent": alert.get("push_sent", 0),
+        "sms_sent": alert.get("sms_sent", 0),
+        "sms_failed": alert.get("sms_failed", 0),
         "queued_at": alert["queued_at"],
         "sent_at": alert.get("sent_at"),
         "seconds_to_send": alert.get("seconds_to_send"),
@@ -48,8 +51,17 @@ def public_alert(alert: dict) -> dict:
 
 
 @router.get("", summary="All alerts, newest first")
-def list_alerts(user: dict = Depends(staff)):
+def list_alerts(user: dict = Depends(admin)):
     return {"alerts": [public_alert(a) for a in get_db().alerts.find().sort("queued_at", -1).limit(100)]}
+
+
+@router.post("/sms-test", summary="Send one test SMS to the test numbers (admin)")
+def sms_test(user: dict = Depends(admin)):
+    """Checks the SMS settings in .env and the Android phone, without sending a real alert."""
+    result = send_test_sms()
+    write_audit("alert.sms_test", "alerts", actor_id=user["_id"], actor_role=user["role"],
+                after={"numbers": len(result["sent_to"])})
+    return result
 
 
 @router.post("/{alert_id}/resend", summary="Send a failed alert again (admin)")
