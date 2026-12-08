@@ -50,3 +50,16 @@ def delete_confirm(data: DeleteConfirmIn, response: Response, user: dict = Depen
     result = delete.confirm_delete(user, data.code)
     clear_login_cookies(response)
     return result
+
+
+# ---------------------------------------------------------------- messages from the admins (8 Dec 2026)
+@router.get("/me/messages", summary="Messages the SafeZone admins sent me")
+def my_messages(user: dict = Depends(get_current_user)):
+    from app.modules.admin.profile import my_messages as inbox
+    return inbox(user)
+
+
+@router.post("/me/messages/read", summary="Mark all my messages as read")
+def read_my_messages(user: dict = Depends(get_current_user)):
+    from app.modules.admin.profile import mark_read
+    return mark_read(user)
