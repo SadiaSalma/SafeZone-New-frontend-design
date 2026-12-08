@@ -159,6 +159,46 @@ def find_area_ids(lat: float, lng: float) -> dict:
     return ids
 
 
+def thana_named_in(*texts: str):
+    """The thana a person named in their own words ("Uttara sector 6, road 6" -> Uttara; "near Banani" -> Gulshan),
+    or None. The texts are tried in order (landmark first), the first place named in a text wins."""
+    from app.modules.news.extract import _find_thana  # same place finder as the news reader (names + well-known places)
+    thanas = list(get_db().areas.find({"type": "thana", "is_active": True}, {"name_en": 1, "name_bn": 1}))
+    by_name = {t["name_en"]: t["_id"] for t in thanas}
+    for text in texts:
+        if not text or not text.strip():
+            continue
+        name = _find_thana(text, list(by_name))
+        if name:
+            return by_name[name]
+        for t in thanas:  # written in Bangla ("উত্তরা সেক্টর ৬")
+            bangla = t.get("name_bn") or ""
+            if len(bangla) > 2 and re.search(rf"(?<!\w){re.escape(bangla)}(?!\w)", text):
+                return t["_id"]
+    return None
+
+
+def prefer_named_area(place: dict, *texts: str) -> dict:
+    """The report's area: the thana named in the report's details wins over the map pin's thana (8 Dec 2026),
+    because a pin is easily dropped a little off. The pin's ward is kept only if it belongs to that thana."""
+    named = thana_named_in(*texts)
+    if not named or named == place.get("thana_id"):
+        return place
+    ward = get_db().areas.find_one({"_id": place["ward_id"]}, {"thana_ids": 1}) if place.get("ward_id") else None
+    keep_ward = bool(ward and named in (ward.get("thana_ids") or []))
+    return {"thana_id": named, "ward_id": place["ward_id"] if keep_ward else None}
+
+
+def correct_area(report: dict) -> dict:
+    """For a report made before this rule (or edited since): use the area its details name, save it, return it."""
+    place = {"thana_id": report.get("thana_id"), "ward_id": report.get("ward_id")}
+    better = prefer_named_area(place, report.get("landmark", ""), report.get("description", ""))
+    if better == place:
+        return report
+    get_db().reports.update_one({"_id": report["_id"]}, {"$set": better})
+    return {**report, **better}
+
+
 def lookup(lat: float, lng: float) -> dict:
     """Which thana + ward is this point in, and which police stations are nearest?"""
     point = {"type": "Point", "coordinates": [lng, lat]}
